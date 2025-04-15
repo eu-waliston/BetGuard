@@ -1,7 +1,7 @@
 const {PrismaClient} = require("@prisma/client");
 const prisma = new PrismaClient();
 
-async function apiKeyAuth(rolesPermitidas = []) {
+async function apiKeyAuth(rolesPermitidas = ["admin", "cliente", "teste"]) {
     return async (req, res, next) => {
         const apiKey = req.headers['x-api-key'];
 

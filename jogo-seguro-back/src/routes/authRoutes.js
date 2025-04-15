@@ -1,15 +1,15 @@
 const express = require("express");
-const { generateToken, hashPassword, comparePassword } = require("../services/authService");
+const {generateToken, hashPassword, comparePassword} = require("../services/authService");
 const router = express.Router();
 
 const bcrypt = require('bcrypt');
 const jwt = require("jsonwebtoken")
-const { getUserByUsername } = require('../models/userModel.js');
-const { authenticateToken } = require('../middlewares/authMiddleware.js');
-const { loginLimiter } = require('../middlewares/rateLimiterMiddleware.js');
+const {getUserByUsername} = require('../models/userModel.js');
+const {authenticateToken} = require('../middlewares/authMiddleware.js');
+const {loginLimiter} = require('../middlewares/rateLimiterMiddleware.js');
 const {createUser} = require("../models/userModel");
 
-const apiKeyAuth = require("./auth/apiKeyAuth");
+const apiKeyAuth = require("../auth/apiKeyAuth");
 
 /**
  * @swagger
@@ -47,22 +47,21 @@ const apiKeyAuth = require("./auth/apiKeyAuth");
  *       500:
  *         description: Erro ao registrar o usuário
  */
-router.post('/api/register', apiKeyAuth(["admin", "cliente", "teste"]), async (req, res) => {
-    const { username, password } = req.body;
+router.post('/api/register',  apiKeyAuth(), async (req, res) => {
+    const {username, password} = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({ message: 'Username e senha são obrigatórios' });
+        return res.status(400).json({message: 'Username e senha são obrigatórios'});
     }
 
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
         await createUser(username, hashedPassword);
-        res.status(201).json({ message: 'Usuário registrado com sucesso' });
+        res.status(201).json({message: 'Usuário registrado com sucesso'});
     } catch (err) {
-        res.status(500).json({ message: 'Erro ao registrar o usuário', error: err.message });
+        res.status(500).json({message: 'Erro ao registrar o usuário', error: err.message});
     }
 });
-
 
 /**
  * @swagger
@@ -107,20 +106,20 @@ router.post('/api/register', apiKeyAuth(["admin", "cliente", "teste"]), async (r
  *       500:
  *         description: Erro no login
  */
-router.post('/api/login', loginLimiter, apiKeyAuth(["admin", "cliente", "teste"]) , async (req, res) => {
-    const { username, password } = req.body;
+router.post('/api/login', loginLimiter,  apiKeyAuth(), async (req, res) => {
+    const {username, password} = req.body;
 
     try {
         const user = await getUserByUsername(username);
-        if (!user) return res.status(404).json({ message: 'Usuário não encontrado' });
+        if (!user) return res.status(404).json({message: 'Usuário não encontrado'});
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) return res.status(401).json({ message: 'Senha incorreta' });
+        if (!isPasswordValid) return res.status(401).json({message: 'Senha incorreta'});
 
-        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
-        res.json({ message: 'Login bem-sucedido', token });
+        const token = jwt.sign({userId: user.id}, process.env.JWT_SECRET, {expiresIn: '1h'});
+        res.json({message: 'Login bem-sucedido', token});
     } catch (err) {
-        res.status(500).json({ message: 'Erro no login', error: err.message });
+        res.status(500).json({message: 'Erro no login', error: err.message});
     }
 });
 
@@ -146,8 +145,8 @@ router.post('/api/login', loginLimiter, apiKeyAuth(["admin", "cliente", "teste"]
  *       401:
  *         description: Token inválido ou não fornecido
  */
-router.get('/api/profile', authenticateToken, apiKeyAuth(["admin", "cliente", "teste"]), (req, res) => {
-    res.json({ message: `Bem-vindo ao perfil, usuário ${req.user.userId}` });
+router.get('/api/profile', authenticateToken,  apiKeyAuth(), (req, res) => {
+    res.json({message: `Bem-vindo ao perfil, usuário ${req.user.userId}`});
 });
 
 module.exports = router
