@@ -1,0 +1,28 @@
+const rateLimit = require("express-rate-limit")
+
+// Limite de tentativas de login (por IP)
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    max: 5, // Máximo de 5 tentativas
+    message: {
+        message: 'Muitas tentativas de login. Tente novamente após 15 minutos.'
+    },
+    standardHeaders: true, // Retorna informações de limite no cabeçalho
+    legacyHeaders: false,  // Desativa cabeçalhos obsoletos
+});
+
+// Limite de requisições gerais para toda a API
+const generalLimiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minuto
+    max: 100, // Máximo de 100 requisições por minuto
+    message: {
+        message: 'Muitas requisições. Tente novamente mais tarde.'
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+module.exports = {
+    loginLimiter,
+    generalLimiter
+}
