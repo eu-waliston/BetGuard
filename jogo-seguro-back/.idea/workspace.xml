@@ -6,7 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="85b73dda-0cab-4cf1-9f44-bc92b5935cf2" name="Changes" comment="[ ROLE ]">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/authRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/authRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/apiKeyRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/apiKeyRoutes.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,6 +84,7 @@
       <workItem from="1744675543731" duration="7670000" />
       <workItem from="1744716005271" duration="723000" />
       <workItem from="1744716975201" duration="449000" />
+      <workItem from="1744732382408" duration="1626000" />
     </task>
     <task id="LOCAL-00001" summary="Atualização do projetro base">
       <option name="closed" value="true" />
@@ -109,7 +110,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744717295573</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="[ ROLE ]">
+      <option name="closed" value="true" />
+      <created>1744732736621</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1744732736621</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

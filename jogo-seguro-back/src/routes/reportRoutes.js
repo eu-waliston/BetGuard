@@ -1,6 +1,7 @@
 const  express = require('express');
 const { generateLudopatiaReport } = require('../controller/reportController');
 const reportController = require('../controller/reportController');
+const apiKeyAuth = require("../auth/apiKeyAuth");
 
 const router = express.Router();
 /**
@@ -48,7 +49,7 @@ const router = express.Router();
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/questionnaire/submit', reportController.generateLudopatiaReport);
+router.post('/api/questionnaire/submit',apiKeyAuth, reportController.generateLudopatiaReport);
 
 /**
  * @swagger
@@ -92,7 +93,7 @@ router.post('/api/questionnaire/submit', reportController.generateLudopatiaRepor
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/reports/:userId', reportController.getReportsByUser);
+router.get('/api/reports/:userId',apiKeyAuth, reportController.getReportsByUser);
 
 /**
  * @swagger
@@ -127,6 +128,6 @@ router.get('/api/reports/:userId', reportController.getReportsByUser);
  *       500:
  *         description: Erro ao buscar relatórios
  */
-router.get('/api/reports', reportController.getAllReports);
+router.get('/api/reports',apiKeyAuth, reportController.getAllReports);
 
 module.exports = router;

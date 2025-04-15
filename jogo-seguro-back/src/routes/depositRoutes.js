@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { createDeposit, getAllDeposits } = require('../controller/depositController');
+const apiKeyAuth = require("../auth/apiKeyAuth");
 
 /**
  * @swagger
@@ -45,7 +46,7 @@ const { createDeposit, getAllDeposits } = require('../controller/depositControll
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/submit-deposit', async (req, res) => {
+router.post('/api/submit-deposit',  apiKeyAuth, async (req, res) => {
     try {
         const { userId, value } = req.body;
         if (!userId || !value) {
@@ -92,7 +93,7 @@ router.post('/api/submit-deposit', async (req, res) => {
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/get-all-deposits', async (req, res) => {
+router.get('/api/get-all-deposits',apiKeyAuth, async (req, res) => {
     try {
         const deposits = await getAllDeposits();
         res.status(200).json(deposits);
