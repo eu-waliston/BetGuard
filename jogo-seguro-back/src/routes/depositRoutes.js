@@ -47,12 +47,12 @@ const { createDeposit, getAllDeposits } = require('../controller/depositControll
  */
 router.post('/api/submit-deposit', async (req, res) => {
     try {
-        const { value } = req.body;
-        if (!value) {
-            return res.status(400).json({ error: 'O valor do depósito é obrigatório.' });
+        const { userId, value } = req.body;
+        if (!userId || !value) {
+            return res.status(400).json({ error: 'userId e valor do depósito são obrigatórios.' });
         }
 
-        const deposit = await createDeposit(value);
+        const deposit = await createDeposit(userId, value);
         res.status(201).json({ message: 'Depósito registrado com sucesso!', deposit });
     } catch (error) {
         console.error('Erro ao registrar depósito:', error);
