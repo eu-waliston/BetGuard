@@ -1,6 +1,6 @@
 const { createLogger, format, transports } = require("winston");
 
-const logger = createLogger({
+const loggerConfig = createLogger({
   level: "info",
   format: format.combine(
     format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
@@ -13,4 +13,4 @@ const logger = createLogger({
   ]
 });
 
-module.exports = logger;
+module.exports = loggerConfig;

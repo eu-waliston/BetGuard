@@ -1,6 +1,6 @@
 // limiter.test.js
 const rateLimit = require('express-rate-limit');
-const limiter = require('../src/middlewares/limiter'); // Middleware de limitação de taxa
+const limiter = require('../src/middlewares/limiterMiddleware'); // Middleware de limitação de taxa
 // const request = require(' ');
 const express = require('express');
 

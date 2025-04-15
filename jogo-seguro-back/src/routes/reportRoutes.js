@@ -1,5 +1,6 @@
 const  express = require('express');
 const { generateLudopatiaReport } = require('../controller/reportController');
+const reportController = require('../controller/reportController');
 
 const router = express.Router();
 /**
@@ -47,6 +48,85 @@ const router = express.Router();
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/questionnaire/submit', generateLudopatiaReport);
+router.post('/api/questionnaire/submit', reportController.generateLudopatiaReport);
+
+/**
+ * @swagger
+ * /api/reports/{userId}:
+ *   get:
+ *     summary: Retorna todos os relatórios de um usuário específico
+ *     tags: [Relatórios]
+ *     parameters:
+ *       - in: path
+ *         name: userId
+ *         required: true
+ *         description: ID do usuário
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Lista de relatórios encontrados
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 reports:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       userId:
+ *                         type: string
+ *                       riskLevel:
+ *                         type: string
+ *                       mensagem:
+ *                         type: string
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *       404:
+ *         description: Nenhum relatório encontrado
+ *       500:
+ *         description: Erro interno do servidor
+ */
+router.get('/api/reports/:userId', reportController.getReportsByUser);
+
+/**
+ * @swagger
+ * /api/reports:
+ *   get:
+ *     summary: Retorna todos os relatórios do sistema (admin)
+ *     tags: [Relatórios]
+ *     responses:
+ *       200:
+ *         description: Lista de todos os relatórios
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 reports:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       userId:
+ *                         type: string
+ *                       riskLevel:
+ *                         type: string
+ *                       mensagem:
+ *                         type: string
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *       500:
+ *         description: Erro ao buscar relatórios
+ */
+router.get('/api/reports', reportController.getAllReports);
 
 module.exports = router;

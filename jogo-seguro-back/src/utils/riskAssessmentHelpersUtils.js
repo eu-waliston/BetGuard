@@ -1,4 +1,4 @@
-// riskAssessmentHelpers.js
+// riskAssessmentHelpersUtils.js
 
 function processQuestionnaires(questionnaires) {
     // Lógica para processar os questionários

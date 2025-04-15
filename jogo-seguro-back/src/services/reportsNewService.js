@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { PDFDocument, StandardFonts } = require("pdf-lib");
-const prisma = require("./prisma");
+const prisma = require("./prismaService");
 const { format } = require("date-fns");
 
 async function generateCSVReport(userId, startDate, endDate) {

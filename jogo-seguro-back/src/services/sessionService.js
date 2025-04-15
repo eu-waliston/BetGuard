@@ -1,4 +1,4 @@
-const sessions = require('../utils/sessions');
+const sessions = require('../utils/sessionsUtils');
 
 exports.startSession = (userId) => {
   sessions.startSession(userId);

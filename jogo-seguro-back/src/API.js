@@ -3,8 +3,8 @@ const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const cors = require("cors");
 const helmet = require("helmet");
-const limiter = require("./middlewares/limiter");
-const logger = require('./config/logger');
+const limiter = require("./middlewares/limiterMiddleware");
+const logger = require('./config/loggerConfig');
 const connectDB = require("../DB-Connection/DB-Connection");
 const apiKeyRoutes = require("./routes/apiKeyRoutes");
 
@@ -13,8 +13,7 @@ const authRoutes = require("./routes/authRoutes");
 const sessionRoutes = require("./routes/sessionRoutes");
 const depositRoutes = require('./routes/depositRoutes');
 const reportRoutes = require("./routes/reportRoutes");
-const swaggerDocs = require("./config/swagger");
-const apiKeyAuth = require("./middlewares/apiKeyMiddleware");
+const swaggerDocs = require("./config/swaggerConfig");
 
 const app = express();
 
@@ -31,10 +30,10 @@ app.use(limiter);
 
 // ROTAS:
 app.use("/", apiKeyRoutes);
-app.use("/", apiKeyAuth(["admin", "cliente", "teste"]), authRoutes);
+app.use("/", authRoutes);
 app.use('/', riskAssessmentRoutes);
 app.use('/', sessionRoutes);
-app.use("/", apiKeyAuth(["admin", "cliente", "teste"]), depositRoutes);
+app.use("/", depositRoutes);
 app.use("/", reportRoutes)
 
 

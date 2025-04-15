@@ -1,5 +1,5 @@
 // Função para calcular o risco de ludopatia
-const { processQuestionnaires, evaluateBetPattern, evaluateDepositPattern, evaluateAlerts, evaluateQuestionnaires, evaluateQuestionnaireResponseFrequency, evaluateBetDepositCorrelation } = require('./riskAssessmentHelpers');
+const { processQuestionnaires, evaluateBetPattern, evaluateDepositPattern, evaluateAlerts, evaluateQuestionnaires, evaluateQuestionnaireResponseFrequency, evaluateBetDepositCorrelation } = require('./riskAssessmentHelpersUtils');
 
 exports.calculateLudopathyRiskScore = (bets, deposits, alerts, questionnaires, startDate, endDate) => {
   const processedQuestionnaires = processQuestionnaires(questionnaires);

@@ -6,9 +6,10 @@ const bcrypt = require('bcrypt');
 const jwt = require("jsonwebtoken")
 const { getUserByUsername } = require('../models/userModel.js');
 const { authenticateToken } = require('../middlewares/authMiddleware.js');
-const { loginLimiter } = require('../middlewares/rateLimiter.js');
+const { loginLimiter } = require('../middlewares/rateLimiterMiddleware.js');
 const {createUser} = require("../models/userModel");
 
+const apiKeyAuth = require("./auth/apiKeyAuth");
 
 /**
  * @swagger
@@ -46,7 +47,7 @@ const {createUser} = require("../models/userModel");
  *       500:
  *         description: Erro ao registrar o usuário
  */
-router.post('/api/register', async (req, res) => {
+router.post('/api/register', apiKeyAuth(["admin", "cliente", "teste"]), async (req, res) => {
     const { username, password } = req.body;
 
     if (!username || !password) {
@@ -106,7 +107,7 @@ router.post('/api/register', async (req, res) => {
  *       500:
  *         description: Erro no login
  */
-router.post('/api/login', loginLimiter, async (req, res) => {
+router.post('/api/login', loginLimiter, apiKeyAuth(["admin", "cliente", "teste"]) , async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -145,7 +146,7 @@ router.post('/api/login', loginLimiter, async (req, res) => {
  *       401:
  *         description: Token inválido ou não fornecido
  */
-router.get('/api/profile', authenticateToken, (req, res) => {
+router.get('/api/profile', authenticateToken, apiKeyAuth(["admin", "cliente", "teste"]), (req, res) => {
     res.json({ message: `Bem-vindo ao perfil, usuário ${req.user.userId}` });
 });
 

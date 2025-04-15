@@ -4,28 +4,74 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="85b73dda-0cab-4cf1-9f44-bc92b5935cf2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+    <list default="true" id="85b73dda-0cab-4cf1-9f44-bc92b5935cf2" name="Changes" comment="Atualização do projetro base">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controller/depositController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/depositController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/middlewares/apiKeyMiddleware.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/middlewares/apiKeyMiddleware.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/apiKeyModel.prisma" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/depositRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/depositRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/20250331231633_init/migration.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/20250414234358_create_api_keys/migration.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/migration_lock.toml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/API.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/API.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/logger.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/loggerConfig.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/seed-data.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/seedDataConfig.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/swagger.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/swaggerConfig.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/reportController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/reportController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/riskAssessmentController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/riskAssessmentController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/sessionController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/sessionController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/middlewares/apiKeyMiddleware.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/auth/apiKeyAuth.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/middlewares/limiter.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/middlewares/limiterMiddleware.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/middlewares/rateLimiter.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/middlewares/rateLimiterMiddleware.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/authRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/authRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/reportRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/reportRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/prisma.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/prismaService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/questionnaire.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/questionnaireService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/reports-new.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/reportsNewService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/reports.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/reportsService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/risk-assessment.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/riskAssessmentService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/riskAssessmentService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/sessionService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/sessionService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/sessions.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/riskAssessmentHelpers.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/riskAssessmentHelpersUtils.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/riskAssessmentUtils.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/riskAssessmentUtils.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/sessions.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/sessionsUtils.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/limiter.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/test/limiter.test.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "eu-waliston"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "git@github.com:eu-waliston/jogo-seguro-AI.git",
+    "accountId": "e9fb765d-1fda-4f0f-88cf-acb940961399"
+  }
+}]]></component>
   <component name="ProjectColorInfo"><![CDATA[{
   "customColor": "",
   "associatedIndex": 5
 }]]></component>
   <component name="ProjectId" id="2vk42qHZ4e3lZZVzmz9Ovrjqlb3" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -43,6 +89,11 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/auth" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -58,11 +109,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1744675538545</updated>
-      <workItem from="1744675543731" duration="2709000" />
+      <workItem from="1744675543731" duration="7670000" />
     </task>
+    <task id="LOCAL-00001" summary="Atualização do projetro base">
+      <option name="closed" value="true" />
+      <created>1744709702176</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1744709702176</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Atualização do projetro base" />
+    <option name="LAST_COMMIT_MESSAGE" value="Atualização do projetro base" />
   </component>
 </project>
