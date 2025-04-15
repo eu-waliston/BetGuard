@@ -1,0 +1,1 @@
+# Jogo Seguro AI
