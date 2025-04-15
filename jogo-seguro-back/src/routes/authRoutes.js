@@ -47,7 +47,7 @@ const apiKeyAuth = require("../auth/apiKeyAuth");
  *       500:
  *         description: Erro ao registrar o usuário
  */
-router.post('/api/register',  apiKeyAuth(), async (req, res) => {
+router.post('/api/register',  apiKeyAuth, async (req, res) => {
     const {username, password} = req.body;
 
     if (!username || !password) {
@@ -106,7 +106,7 @@ router.post('/api/register',  apiKeyAuth(), async (req, res) => {
  *       500:
  *         description: Erro no login
  */
-router.post('/api/login', loginLimiter,  apiKeyAuth(), async (req, res) => {
+router.post('/api/login', loginLimiter, apiKeyAuth, async (req, res) => {
     const {username, password} = req.body;
 
     try {
@@ -145,7 +145,7 @@ router.post('/api/login', loginLimiter,  apiKeyAuth(), async (req, res) => {
  *       401:
  *         description: Token inválido ou não fornecido
  */
-router.get('/api/profile', authenticateToken,  apiKeyAuth(), (req, res) => {
+router.get('/api/profile', authenticateToken,  apiKeyAuth, async (req, res) => {
     res.json({message: `Bem-vindo ao perfil, usuário ${req.user.userId}`});
 });
 
