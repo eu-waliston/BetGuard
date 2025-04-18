@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="85b73dda-0cab-4cf1-9f44-bc92b5935cf2" name="Changes" comment="[ ROLE ]">
+    <list default="true" id="85b73dda-0cab-4cf1-9f44-bc92b5935cf2" name="Changes" comment="[ API KEY ]">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/apiKeyRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/apiKeyRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DB-Connection/DB-Connection.js" beforeDir="false" afterPath="$PROJECT_DIR$/DB-Connection/DB-Connection.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +85,11 @@
       <workItem from="1744675543731" duration="7670000" />
       <workItem from="1744716005271" duration="723000" />
       <workItem from="1744716975201" duration="449000" />
-      <workItem from="1744732382408" duration="1626000" />
+      <workItem from="1744732382408" duration="3284000" />
+      <workItem from="1744968110349" duration="3331000" />
+      <workItem from="1744975523253" duration="4000" />
+      <workItem from="1744975840393" duration="450000" />
+      <workItem from="1745002927331" duration="204000" />
     </task>
     <task id="LOCAL-00001" summary="Atualização do projetro base">
       <option name="closed" value="true" />
@@ -118,7 +123,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744732736621</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="[ API KEY ]">
+      <option name="closed" value="true" />
+      <created>1744735399239</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1744735399239</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -127,6 +140,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Atualização do projetro base" />
     <MESSAGE value="[ ROLE ]" />
-    <option name="LAST_COMMIT_MESSAGE" value="[ ROLE ]" />
+    <MESSAGE value="[ API KEY ]" />
+    <option name="LAST_COMMIT_MESSAGE" value="[ API KEY ]" />
   </component>
 </project>

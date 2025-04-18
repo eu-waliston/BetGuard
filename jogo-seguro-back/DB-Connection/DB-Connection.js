@@ -1,16 +1,26 @@
-require('dotenv').config();
+require('dotenv').config();  // Carregar as variáveis de ambiente
+const { URL } = require('url');
 const mysql = require('mysql2/promise');
 
 let pool;
 
 async function connectDB() {
   try {
+    if (!process.env.DATABASE_URL) {
+      throw new Error("DATABASE_URL não encontrada no arquivo .env");
+    }
+
+    const dbUrl = new URL(process.env.DATABASE_URL);
+
     pool = await mysql.createPool({
-      host: process.env.DB_HOST,
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
-      port: process.env.DB_PORT,
+      host: dbUrl.hostname,
+      user: dbUrl.username,
+      password: dbUrl.password,
+      database: dbUrl.pathname.substring(1),
+      port: dbUrl.port || 3306,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0
     });
 
     await pool.query('SELECT 1');
