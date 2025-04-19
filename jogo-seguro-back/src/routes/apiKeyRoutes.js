@@ -4,7 +4,7 @@ const { createApiKey } = require("../controller/apiKeyController");
 
 /**
  * @swagger
- * /api/apikey:
+ * /api/keygen:
  *   post:
  *     summary: Gera uma nova chave de API
  *     description: Cria uma chave de API com uma função (admin, cliente ou teste) e um tempo de expiração (padrão 30 dias).

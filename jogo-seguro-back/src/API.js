@@ -20,7 +20,7 @@ const app = express();
 app.use(morgan("combined", { stream: { write: (message) => logger.info(message.trim()) } }));
 
 //Connecting the Database
-connectDB();
+// pool();
 
 // Middlewares
 app.use(express.json());
