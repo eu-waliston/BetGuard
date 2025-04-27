@@ -1,11 +1,10 @@
-// src/routes/questionnaireRoutes.js
-
 const express = require('express');
-const { submitQuestionnaire, getQuestions } = require('../controller/questionnaireController');
+const { submitQuestionnaire, getQuestions, listQuestionnairesByUser } = require('../controller/questionnaireController');
 
 const router = express.Router();
 
-/**
+
+ /**
  * @swagger
  * /api/questionnaire/submit:
  *   post:
@@ -26,8 +25,8 @@ const router = express.Router();
  *                 items:
  *                   type: string
  *             example:
- *               userId: "user123"
- *               responses: ["Sim", "Não", "Às vezes"]
+ *               userId: "1"
+ *               responses: ["Sim", "Não", "Às vezes", "Sim", "Não"]
  *     responses:
  *       201:
  *         description: Respostas salvas com sucesso
@@ -40,5 +39,28 @@ router.post('/api/questionnaire/submit', submitQuestionnaire);
 
 // 🚀 Nova rota para buscar perguntas
 router.get('/api/questionnaire/questions', getQuestions);
+
+/**
+ * @swagger
+ * /api/questionnaire/{userId}:
+ *   get:
+ *     summary: Lista todos os questionários respondidos por um usuário
+ *     tags: [Questionário]
+ *     parameters:
+ *       - in: path
+ *         name: userId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID do usuário
+ *     responses:
+ *       200:
+ *         description: Lista de questionários
+ *       404:
+ *         description: Nenhum questionário encontrado
+ *       500:
+ *         description: Erro interno
+ */
+router.get('/api/questionnaire/:userId', listQuestionnairesByUser);
 
 module.exports = router;
