@@ -5,9 +5,7 @@ const { ChartJSNodeCanvas } = require('chartjs-node-canvas');
 const fs = require('fs');
 const accounting = require("accounting")
 
-const width = 600;
-const height = 400;
-const chartJSNodeCanvas = new ChartJSNodeCanvas({ width, height });
+const chartJSNodeCanvas = new ChartJSNodeCanvas({ width: 800, height: 600 });
 
 async function generatePDFReport(req, res) {
     const { userId } = req.params;
@@ -34,8 +32,7 @@ async function generatePDFReport(req, res) {
         const alerts = await prisma.alerta.findMany(filters);
         const questionarios = await prisma.questionario.findMany(filters);
 
-
-        // Gera gráfico de Apostas
+        // Gráfico de Apostas
         const betsChart = await chartJSNodeCanvas.renderToBuffer({
             type: 'line',
             data: {
@@ -51,7 +48,7 @@ async function generatePDFReport(req, res) {
             }
         });
 
-        // Gera gráfico de Depósitos
+        // Gráfico de Depósitos
         const depositsChart = await chartJSNodeCanvas.renderToBuffer({
             type: 'bar',
             data: {
@@ -64,59 +61,107 @@ async function generatePDFReport(req, res) {
             }
         });
 
-        // Criar PDF
-        const pdfDoc = await PDFDocument.create();
-        const page = pdfDoc.addPage([800, 1600]);
-
-        page.drawText('Relatório de Atividades - Jogo Seguro IA', { x: 50, y: 1550, size: 24, color: rgb(0, 0.2, 0.6) });
-        page.drawText(`Usuário: ${userId}`, { x: 50, y: 1500, size: 16 });
-
-        if (startDate && endDate) {
-            page.drawText(`Período: ${startDate} até ${endDate}`, { x: 50, y: 1460, size: 14 });
-        }
-
-        page.drawText(`Total de Depósitos: ${deposits.length}`, { x: 50, y: 1420, size: 14 });
-        page.drawText(`Total de Apostas: ${bets.length}`, { x: 50, y: 1390, size: 14 });
-        page.drawText(`Total de Alertas: ${alerts.length}`, { x: 50, y: 1360, size: 14 });
-
-        // Gráfico de Apostas
-        const betsImage = await pdfDoc.embedPng(betsChart);
-        page.drawImage(betsImage, {
-            x: 50,
-            y: 900,
-            width: 600,
-            height: 300,
+        // Gráfico de Alertas
+        const alertsChart = await chartJSNodeCanvas.renderToBuffer({
+            type: 'pie',
+            data: {
+                labels: ['Baixo', 'Moderado', 'Alto'],
+                datasets: [{
+                    label: 'Alertas',
+                    data: [
+                        alerts.filter(a => a.type === "baixo").length,
+                        alerts.filter(a => a.type === "moderado").length,
+                        alerts.filter(a => a.type === "alto").length,
+                    ],
+                    backgroundColor: [
+                        'rgba(34,197,94,0.6)',   // verde
+                        'rgba(234,179,8,0.6)',   // amarelo
+                        'rgba(239,68,68,0.6)'    // vermelho
+                    ],
+                    borderColor: ['white', 'white', 'white'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'right', // 🟰 Legenda ao lado
+                        labels: {
+                            font: {
+                                size: 25, // 🖌️ Aumenta fonte
+                            }
+                        }
+                    }
+                }
+            }
         });
 
-        page.drawText("Gráfico de Apostas", { x: 50, y: 1220, size: 16 });
+        // Criar PDF
+        const pdfDoc = await PDFDocument.create();
+        const page = pdfDoc.addPage([800, 2500]);
+        let cursor = 2400;
+
+        // Cabeçalho
+        page.drawText('Relatório de Atividades - Jogo Seguro IA', { x: 50, y: cursor, size: 24, color: rgb(0, 0.2, 0.6) });
+        cursor -= 50;
+        page.drawText(`Usuário: ${userId}`, { x: 50, y: cursor, size: 16 });
+
+        if (startDate && endDate) {
+            cursor -= 30;
+            page.drawText(`Período: ${startDate} até ${endDate}`, { x: 50, y: cursor, size: 14 });
+        }
+
+        cursor -= 40;
+        page.drawText(`Total de Depósitos: ${deposits.length}`, { x: 50, y: cursor, size: 14 });
+        cursor -= 20;
+        page.drawText(`Total de Apostas: ${bets.length}`, { x: 50, y: cursor, size: 14 });
+        cursor -= 20;
+        page.drawText(`Total de Alertas: ${alerts.length}`, { x: 50, y: cursor, size: 14 });
+
+        // Gráfico de Apostas
+        cursor -= 80;
+        const betsImage = await pdfDoc.embedPng(betsChart);
+        page.drawImage(betsImage, { x: 50, y: cursor - 300, width: 600, height: 300 });
+        page.drawText("Gráfico de Apostas", { x: 50, y: cursor, size: 16 });
+        cursor -= 350;
 
         // Gráfico de Depósitos
         const depositsImage = await pdfDoc.embedPng(depositsChart);
-        page.drawImage(depositsImage, {
-            x: 50,
-            y: 450,
-            width: 600,
-            height: 300,
-        });
+        page.drawImage(depositsImage, { x: 50, y: cursor - 300, width: 600, height: 300 });
+        page.drawText("Gráfico de Depósitos", { x: 50, y: cursor, size: 16 });
+        cursor -= 350;
 
-        page.drawText("Gráfico de Depósitos", { x: 50, y: 770, size: 16 });questionarios
-        page.drawText(`Depositos`, { x: 50, y: 380, size: 16 });
-        let depositos = deposits.map((item) => {
-            return `${accounting.formatMoney(item.value, "R$")}\n`;
-        })
-        page.drawText(`${depositos}`, { x: 50, y: 350, size: 16 });
+        // Gráfico de Alertas
+        const alertsImage = await pdfDoc.embedPng(alertsChart);
+        page.drawImage(alertsImage, { x: 50, y: cursor - 300, width: 450, height: 250 });
+        page.drawText("Gráfico de Alertas (Ludopatia)", { x: 50, y: cursor, size: 16 });
+        cursor -= 350;
 
+        // Perguntas e Respostas
+        page.drawText("Questionários:", { x: 50, y: cursor, size: 18 });
+        cursor -= 30;
+        for (const q of questionarios) {
+            page.drawText(`- Resposta: ${q.responses}`, { x: 50, y: cursor, size: 14 });
+            cursor -= 20;
+        }
 
-        page.drawText(`Apostas:`, { x: 50, y: 250, size: 16 });
+        // Lista de Depósitos
+        cursor -= 30;
+        page.drawText("Valores de Depósitos:", { x: 50, y: cursor, size: 18 });
+        cursor -= 30;
+        for (const d of deposits) {
+            page.drawText(`- ${accounting.formatMoney(d.value, "R$")}`, { x: 50, y: cursor, size: 14 });
+            cursor -= 20;
+        }
 
-        let apostas = bets.map(b => `${accounting.formatMoney(b.value, "R$")}\n`)
-
-        page.drawText(`${apostas}`, { x: 50, y: 220, size: 16 });
-
-
-        page.drawText(`Questionários:`, { x: 50, y: 120, size: 16 });
-        let respoastas = questionarios.map(b =>( b.value))
-        page.drawText(`${respoastas}`, { x: 50, y: 100, size: 16 });
+        // Lista de Apostas
+        cursor -= 30;
+        page.drawText("Valores de Apostas:", { x: 50, y: cursor, size: 18 });
+        cursor -= 30;
+        for (const b of bets) {
+            page.drawText(`- ${accounting.formatMoney(b.value, "R$")}`, { x: 50, y: cursor, size: 14 });
+            cursor -= 20;
+        }
 
         // Exportar PDF
         const pdfBytes = await pdfDoc.save();
@@ -130,6 +175,7 @@ async function generatePDFReport(req, res) {
         res.status(500).json({ error: "Erro interno ao gerar relatório." });
     }
 }
+
 
 const generateLudopatiaReport = (req, res) => {
     const { riskLevel } = req.body;
