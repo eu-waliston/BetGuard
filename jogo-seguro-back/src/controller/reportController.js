@@ -140,9 +140,30 @@ async function generatePDFReport(req, res) {
         // Perguntas e Respostas
         page.drawText("Questionários:", { x: 50, y: cursor, size: 18 });
         cursor -= 30;
+
         for (const q of questionarios) {
-            page.drawText(`- Resposta: ${q.responses}`, { x: 50, y: cursor, size: 14 });
-            cursor -= 20;
+            const respostas = JSON.parse(q.responses);
+        
+            for (const item of respostas) {
+                const pergunta = item.question;
+                const respostaStr = String(item.answer);
+                const isAlerta = respostaStr.toLowerCase() === 'sim';
+        
+                const texto = isAlerta
+                    ? `${pergunta}: ${respostaStr}`
+                    : `${pergunta}: ${respostaStr}`;
+        
+                page.drawText(texto, {
+                    x: 50,
+                    y: cursor,
+                    size: isAlerta ? 16 : 14,
+                    color: isAlerta ? rgb(0, 1, 0) : rgb(0, 0, 0)
+                });
+        
+                cursor -= 20;
+            }
+        
+            cursor -= 10;
         }
 
         // Lista de Depósitos

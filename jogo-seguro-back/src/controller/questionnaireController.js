@@ -51,7 +51,6 @@ async function getQuestions(req, res) {
   }
 }
 
-
 /**
  * Nova função para retornar as perguntascom base em um usuario 
  */
