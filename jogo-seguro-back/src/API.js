@@ -16,6 +16,7 @@ const reportRoutes = require("./routes/reportRoutes");
 const swaggerDocs = require("./config/swaggerConfig");
 const questionnaireRoute = require("./routes/questionnaireRoutes");
 const { generalLimiter } = require("./middlewares/rateLimiterMiddleware");
+const integratedBetRoutes = require('./routes/integratedBetRoutes');
 
 const app = express();
 
@@ -40,7 +41,8 @@ app.use('/', riskAssessmentRoutes);
 app.use('/', sessionRoutes);
 app.use("/", depositRoutes);
 app.use("/", reportRoutes);
-app.use("/", questionnaireRoute)
+app.use("/", questionnaireRoute);
+app.use('/', integratedBetRoutes);
 
 
 // Documentação
