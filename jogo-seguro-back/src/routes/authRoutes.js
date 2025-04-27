@@ -9,8 +9,6 @@ const { authenticateToken } = require('../middlewares/authMiddleware.js');
 const { loginLimiter } = require('../middlewares/rateLimiterMiddleware.js');
 const { createUser } = require("../models/userModel");
 
-const apiKeyAuth = require("../auth/apiKeyAuth");
-
 /**
  * @swagger
  * tags:

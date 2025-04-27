@@ -14,6 +14,7 @@ const sessionRoutes = require("./routes/sessionRoutes");
 const depositRoutes = require('./routes/depositRoutes');
 const reportRoutes = require("./routes/reportRoutes");
 const swaggerDocs = require("./config/swaggerConfig");
+const questionnaireRoute = require("./routes/questionnaireRoutes");
 
 const app = express();
 
@@ -34,7 +35,8 @@ app.use("/", authRoutes);
 app.use('/', riskAssessmentRoutes);
 app.use('/', sessionRoutes);
 app.use("/", depositRoutes);
-app.use("/", reportRoutes)
+app.use("/", reportRoutes);
+app.use("/", questionnaireRoute)
 
 
 // Documentação

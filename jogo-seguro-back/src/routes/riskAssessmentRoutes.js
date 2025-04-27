@@ -3,7 +3,8 @@ const router = express.Router();
 const riskAssessmentController = require('../controller/riskAssessmentController');
 const { body, validationResult } = require('express-validator');
 const { authenticateToken } = require("../middlewares/authMiddleware");
-const apiKeyAuth = require("../auth/apiKeyAuth");
+
+
 
 /**
  * @swagger
@@ -78,7 +79,7 @@ const apiKeyAuth = require("../auth/apiKeyAuth");
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/bet',apiKeyAuth, authenticateToken,
+router.post('/api/bet', authenticateToken,
     body('bets').isArray().withMessage('Bets should be an array'),
     body('deposits').isArray().withMessage('Deposits should be an array'),
     body('alerts').isArray().withMessage('Alerts should be an array'),

@@ -1,18 +1,15 @@
-import { React } from "react"
-import { useState, useEffect } from 'react'
-
-import './App.scss'
-
-function App() {
+import React from "react";
+import "./utilities/master.scss";
 
 
+import AllRoutes from "./routes/routes";
+
+const App = () => {
   return (
-    <>
-      <h1>
-          HELLO
-      </h1>
-    </>
-  )
-}
+    <div className="app-component">
+      <AllRoutes />
+    </div>
+  );
+};
 
-export default App
+export default App;

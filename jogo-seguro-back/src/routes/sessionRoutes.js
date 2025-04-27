@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const sessionController = require('../controller/sessionController');
 
-const apiKeyAuth = require("../auth/apiKeyAuth");
+
+
 
 /**
  * @swagger
@@ -34,7 +35,7 @@ const apiKeyAuth = require("../auth/apiKeyAuth");
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/session/start',apiKeyAuth, sessionController.startSession);
+router.post('/api/session/start', sessionController.startSession);
 
 /**
  * @swagger
@@ -66,7 +67,7 @@ router.post('/api/session/start',apiKeyAuth, sessionController.startSession);
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/:userId/api/session/ping',apiKeyAuth, sessionController.getTotalSessionTime);
+router.get('/:userId/api/session/ping', sessionController.getTotalSessionTime);
 
 module.exports = router;
 

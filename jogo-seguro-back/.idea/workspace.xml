@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="9b0964f1-d484-48e7-a5a7-57ba4afa6957" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../jogo-seguro-ai-front/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/eslint.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../jogo-seguro-ai-front/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../jogo-seguro-ai-front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/App.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/index.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/main.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/Admin.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/Admin.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/Home.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/Home.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/User.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/pages/User.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/routes/routes.js" beforeDir="false" afterPath="$PROJECT_DIR$/../jogo-seguro-ai-front/src/routes/routes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../jogo-seguro-ai-front/vite.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/auth/apiKeyAuth.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/authRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/authRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/depositRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/depositRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/reportRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/reportRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/riskAssessmentRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/riskAssessmentRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/sessionRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/sessionRoutes.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "eu-waliston"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "git@github.com:eu-waliston/jogo-seguro-AI.git",
+    "accountId": "e9fb765d-1fda-4f0f-88cf-acb940961399"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="2wJMLodhLvv8mfuhWPgjeH6cc8K" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/home/we/Documents/PRIVATE/Jogo-Seguro-AI/jogo-seguro-ai-front",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-WS-243.26053.12" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9b0964f1-d484-48e7-a5a7-57ba4afa6957" name="Changes" comment="" />
+      <created>1745755174381</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1745755174381</updated>
+      <workItem from="1745755179921" duration="41000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

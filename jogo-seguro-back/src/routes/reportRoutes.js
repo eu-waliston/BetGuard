@@ -1,7 +1,6 @@
 const  express = require('express');
 const { generateLudopatiaReport } = require('../controller/reportController');
 const reportController = require('../controller/reportController');
-const apiKeyAuth = require("../auth/apiKeyAuth");
 
 const router = express.Router();
 /**
@@ -11,45 +10,45 @@ const router = express.Router();
  *   description: Rotas para geração de relatórios
  */
 
-/**
- * @swagger
- * /api/questionnaire/submit:
- *   post:
- *     summary: Gera um relatório de ludopatia com base nas respostas do questionário
- *     tags: [Reports]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               answers:
- *                 type: array
- *                 description: Lista de respostas do questionário
- *                 items:
- *                   type: string
- *                   example: "Sim"
- *     responses:
- *       200:
- *         description: Relatório de ludopatia gerado com sucesso
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "Relatório gerado com sucesso"
- *                 report:
- *                   type: object
- *                   description: Dados do relatório de ludopatia
- *       400:
- *         description: Dados inválidos ou incompletos
- *       500:
- *         description: Erro interno do servidor
- */
-router.post('/api/questionnaire/submit',apiKeyAuth, reportController.generateLudopatiaReport);
+// /**
+//  * @swagger
+//  * /api/questionnaire/submit:
+//  *   post:
+//  *     summary: Gera um relatório de ludopatia com base nas respostas do questionário
+//  *     tags: [Reports]
+//  *     requestBody:
+//  *       required: true
+//  *       content:
+//  *         application/json:
+//  *           schema:
+//  *             type: object
+//  *             properties:
+//  *               answers:
+//  *                 type: array
+//  *                 description: Lista de respostas do questionário
+//  *                 items:
+//  *                   type: string
+//  *                   example: "Sim"
+//  *     responses:
+//  *       200:
+//  *         description: Relatório de ludopatia gerado com sucesso
+//  *         content:
+//  *           application/json:
+//  *             schema:
+//  *               type: object
+//  *               properties:
+//  *                 message:
+//  *                   type: string
+//  *                   example: "Relatório gerado com sucesso"
+//  *                 report:
+//  *                   type: object
+//  *                   description: Dados do relatório de ludopatia
+//  *       400:
+//  *         description: Dados inválidos ou incompletos
+//  *       500:
+//  *         description: Erro interno do servidor
+//  */
+// router.post('/api/questionnaire/submit', reportController.generateLudopatiaReport);
 
 /**
  * @swagger
@@ -93,7 +92,7 @@ router.post('/api/questionnaire/submit',apiKeyAuth, reportController.generateLud
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/reports/:userId',apiKeyAuth, reportController.getReportsByUser);
+router.get('/api/reports/:userId', reportController.getReportsByUser);
 
 /**
  * @swagger
@@ -128,6 +127,6 @@ router.get('/api/reports/:userId',apiKeyAuth, reportController.getReportsByUser)
  *       500:
  *         description: Erro ao buscar relatórios
  */
-router.get('/api/reports',apiKeyAuth, reportController.getAllReports);
+router.get('/api/reports', reportController.getAllReports);
 
 module.exports = router;
