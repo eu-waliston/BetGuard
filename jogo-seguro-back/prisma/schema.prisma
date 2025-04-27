@@ -62,3 +62,16 @@ model ApiKey {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model Relatorio {
+  id         Int      @id @default(autoincrement())
+  userId     String   @map("user_id")
+  type       String   // Tipo de relatório (ex: "mensal", "semanal", "customizado")
+  periodStart DateTime
+  periodEnd   DateTime
+  filePath   String   // Caminho do arquivo gerado (opcional) ou link
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@map("relatorios")
+}

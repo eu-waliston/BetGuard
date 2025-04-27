@@ -15,6 +15,7 @@ const depositRoutes = require('./routes/depositRoutes');
 const reportRoutes = require("./routes/reportRoutes");
 const swaggerDocs = require("./config/swaggerConfig");
 const questionnaireRoute = require("./routes/questionnaireRoutes");
+const { generalLimiter } = require("./middlewares/rateLimiterMiddleware");
 
 const app = express();
 
@@ -28,6 +29,9 @@ app.use(express.json());
 app.use(cors({ origin: "*" }));
 app.use(helmet());
 app.use(limiter);
+app.use(bodyParser.urlencoded({extended: true}))
+app.use(express.json());
+app.use(generalLimiter)
 
 // ROTAS:
 app.use("/", apiKeyRoutes);

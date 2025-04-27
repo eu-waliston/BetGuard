@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "nodemon src/API.js",
     "test": "jest",
-    "prod" : "node src/API.js"
+    "prod": "node src/API.js"
   },
   "keywords": [],
   "author": "",
@@ -13,7 +13,10 @@
   "description": "",
   "dependencies": {
     "@prisma/client": "^6.6.0",
+    "accounting": "^0.4.1",
     "bcrypt": "^5.1.1",
+    "canvas": "^3.1.0",
+    "chartjs-node-canvas": "^5.0.0",
     "cors": "^2.8.5",
     "date-fns": "^4.1.0",
     "dotenv": "^16.4.7",
@@ -27,6 +30,7 @@
     "morgan": "^1.10.0",
     "mysql2": "^3.14.0",
     "pd": "^0.8.1",
+    "pdf-lib": "^1.17.1",
     "pg": "^8.14.1",
     "supertest": "^7.1.0",
     "swagger-jsdoc": "^6.2.8",
