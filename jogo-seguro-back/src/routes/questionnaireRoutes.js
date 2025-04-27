@@ -6,7 +6,7 @@ const router = express.Router();
 
  /**
  * @swagger
- * /api/questionnaire/submit:
+ * /api/questionnaire/sand-submit/:
  *   post:
  *     summary: Submete respostas do questionário de ludopatia
  *     tags: [Questionário]
@@ -35,7 +35,7 @@ const router = express.Router();
  *       500:
  *         description: Erro interno
  */
-router.post('/api/questionnaire/submit', submitQuestionnaire);
+router.post('/api/questionnaire/sand-submit/', submitQuestionnaire);
 
 // 🚀 Nova rota para buscar perguntas
 router.get('/api/questionnaire/questions', getQuestions);

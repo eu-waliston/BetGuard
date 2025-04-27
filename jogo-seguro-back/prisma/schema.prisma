@@ -41,7 +41,7 @@ model Aposta {
 model Questionario {
   id        Int      @id @default(autoincrement())
   userId    String   @map("user_id")
-  responses String
+  responses String    @db.Text
   timestamp DateTime @default(now())
 
   @@index([userId])
