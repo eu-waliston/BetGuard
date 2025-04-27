@@ -4,6 +4,13 @@ const { integratedBetHandler } = require('../controller/integratedBetController'
 
 /**
  * @swagger
+ * tags:
+ *   name: Apostas Integradas
+ *   description: Rotas para registrar uma aposta, atualiza depósitos e retorna questionário
+ */
+
+/**
+ * @swagger
  * /api/integrated-bet:
  *   post:
  *     summary: Registra uma aposta, atualiza depósitos e retorna questionário

@@ -1,6 +1,12 @@
 const express = require("express");
 const router = express.Router();
 const { createApiKey } = require("../controller/apiKeyController");
+/**
+ * @swagger
+ * tags:
+ *   name: API Key
+ *   description: Rotas para geração chaves de uso da API
+ */
 
 /**
  * @swagger

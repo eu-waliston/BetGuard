@@ -33,6 +33,8 @@ async function generatePDFReport(req, res) {
         const deposits = await prisma.deposito.findMany(filters);
         const bets = await prisma.aposta.findMany(filters);
         const alerts = await prisma.alerta.findMany(filters);
+        const questionarios = await prisma.questionario.findMany(filters);
+
 
         // Gera gráfico de Apostas
         const betsChart = await chartJSNodeCanvas.renderToBuffer({
@@ -98,7 +100,7 @@ async function generatePDFReport(req, res) {
             height: 300,
         });
 
-        page.drawText("Gráfico de Depósitos", { x: 50, y: 770, size: 16 });
+        page.drawText("Gráfico de Depósitos", { x: 50, y: 770, size: 16 });questionarios
         page.drawText(`Depositos`, { x: 50, y: 380, size: 16 });
         let depositos = deposits.map((item) => {
             return `${accounting.formatMoney(item.value, "R$")}\n`;
@@ -106,14 +108,16 @@ async function generatePDFReport(req, res) {
         page.drawText(`${depositos}`, { x: 50, y: 350, size: 16 });
 
 
-        page.drawText(`Apostas:`, { x: 50, y: 150, size: 16 });
+        page.drawText(`Apostas:`, { x: 50, y: 250, size: 16 });
 
         let apostas = bets.map(b => `${accounting.formatMoney(b.value, "R$")}\n`)
 
-        page.drawText(`${apostas}`, { x: 50, y: 350, size: 16 }); //TODO apostas
+        page.drawText(`${apostas}`, { x: 50, y: 220, size: 16 });
 
-        page.drawText(`Questionários:`, { x: 50, y: 100, size: 16 });
-        
+
+        page.drawText(`Questionários:`, { x: 50, y: 120, size: 16 });
+        let respoastas = questionarios.map(b =>( b.value))
+        page.drawText(`${respoastas}`, { x: 50, y: 100, size: 16 });
 
         // Exportar PDF
         const pdfBytes = await pdfDoc.save();

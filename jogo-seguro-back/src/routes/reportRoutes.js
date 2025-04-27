@@ -54,7 +54,7 @@ router.post('/api/questionnaire/submit', generateLudopatiaReport);
  * /api/reports/{userId}:
  *   get:
  *     summary: Retorna todos os relatórios de um usuário específico
- *     tags: [Relatórios]
+ *     tags: [Reports]
  *     parameters:
  *       - in: path
  *         name: userId
@@ -98,7 +98,7 @@ router.get('/api/reports/:userId', getReportsByUser);
  * /api/reports:
  *   get:
  *     summary: Retorna todos os relatórios do sistema (admin)
- *     tags: [Relatórios]
+ *     tags: [Reports]
  *     responses:
  *       200:
  *         description: Lista de todos os relatórios
