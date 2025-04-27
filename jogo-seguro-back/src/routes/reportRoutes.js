@@ -1,5 +1,6 @@
 const  express = require('express');
 const { getReportsByUser, getAllReports, generateLudopatiaReport, generatePDFReport } = require('../controller/reportController');
+const {generateRiskReport} = require("../controller/riskReportController")
 
 const router = express.Router();
 /**
@@ -167,5 +168,59 @@ router.get('/api/reports', getAllReports);
  *         description: Erro interno ao gerar o relatório.
  */
 router.get('/api/reports/pdf/:userId', generatePDFReport);
+
+
+/**
+ * @swagger
+ * tags:
+ *   name: Relatórios de Risco
+ *   description: Retorna dados de apostas, depósitos, alertas e uma observação sobre o comportamento do usuário.
+ */
+/**
+ * @swagger
+ * /api/risk-report/{userId}:
+ *   get:
+ *     summary: Gera um relatório de risco completo para o usuário.
+ *     description: Retorna dados de apostas, depósitos, alertas e uma observação sobre o comportamento do usuário.
+ *     tags:
+ *       - Relatórios de Risco
+ *     parameters:
+ *       - in: path
+ *         name: userId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID do usuário para o qual o relatório será gerado.
+ *     responses:
+ *       200:
+ *         description: Relatório de risco gerado com sucesso.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 userId:
+ *                   type: string
+ *                 totalApostado:
+ *                   type: number
+ *                 totalDepositado:
+ *                   type: number
+ *                 alertas:
+ *                   type: object
+ *                   properties:
+ *                     baixo:
+ *                       type: integer
+ *                     moderado:
+ *                       type: integer
+ *                     alto:
+ *                       type: integer
+ *                 observacao:
+ *                   type: string
+ *       404:
+ *         description: Usuário não encontrado.
+ *       500:
+ *         description: Erro interno do servidor.
+ */
+router.get("/api/risk-report/:userId", generateRiskReport);
 
 module.exports = router;

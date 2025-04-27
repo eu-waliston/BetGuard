@@ -3,7 +3,6 @@ const prisma = new PrismaClient();
 const { PDFDocument, rgb } = require('pdf-lib');
 const { ChartJSNodeCanvas } = require('chartjs-node-canvas');
 const fs = require('fs');
-// data["accounting"] = require('accounting');
 const accounting = require("accounting")
 
 const width = 600;

@@ -1,6 +1,7 @@
 const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 
+
 async function processIntegratedBet(userId, betValue) {
   if (!userId || !betValue || isNaN(betValue) || betValue <= 0) {
     throw new Error("Dados inválidos para realizar a aposta.");
@@ -40,6 +41,8 @@ async function processIntegratedBet(userId, betValue) {
   });
 
   const questionnaire = generateQuestionnaire();
+
+
 
   return { newBet, questionnaire };
 }
