@@ -52,6 +52,7 @@ model User {
   id       Int    @id @default(autoincrement())
   username String
   password String
+  
 }
 
 model ApiKey {

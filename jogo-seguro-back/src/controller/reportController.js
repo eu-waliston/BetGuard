@@ -176,7 +176,6 @@ async function generatePDFReport(req, res) {
     }
 }
 
-
 const generateLudopatiaReport = (req, res) => {
     const { riskLevel } = req.body;
 

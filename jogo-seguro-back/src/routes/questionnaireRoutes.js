@@ -1,7 +1,7 @@
 // src/routes/questionnaireRoutes.js
 
 const express = require('express');
-const { submitQuestionnaire } = require('../controller/questionnaireController');
+const { submitQuestionnaire, getQuestions } = require('../controller/questionnaireController');
 
 const router = express.Router();
 
@@ -37,5 +37,8 @@ const router = express.Router();
  *         description: Erro interno
  */
 router.post('/api/questionnaire/submit', submitQuestionnaire);
+
+// 🚀 Nova rota para buscar perguntas
+router.get('/api/questionnaire/questions', getQuestions);
 
 module.exports = router;
