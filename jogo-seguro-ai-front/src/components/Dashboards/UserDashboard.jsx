@@ -3,7 +3,7 @@ import "../../utilities/variables.scss"
 import styled from "styled-components";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  BarChart, Bar, PieChart, Pie, Cell
+   PieChart, Pie, Cell
 } from "recharts";
 
 // Dados fictícios

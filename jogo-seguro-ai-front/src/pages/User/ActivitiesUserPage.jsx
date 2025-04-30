@@ -2,6 +2,7 @@ import React from "react";
 import "./User.scss";
 
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
+import ActivityList from "../../components/Dashboards/ActivityList"
 
 const ActivitiesUserPage = () => {
 
@@ -9,9 +10,9 @@ const ActivitiesUserPage = () => {
         <>
             <UserLeftMenu />
             <div className={"activities__user__component"} id="activities__user">
-                <h1>Minhas Atividades</h1>
+                
                 <div className="informations-square">
-
+                   <ActivityList /> 
                 </div>
             </div>
         </>

@@ -1,5 +1,9 @@
 @import "../../utilities/variables.scss";
 
+#Link {
+  text-decoration: none !important;
+}
+
 .LeftMenu-Component {
   height: 100vh;
   width: 350px;
