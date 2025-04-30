@@ -1,0 +1,131 @@
+@import "../../utilities/variables.scss";
+
+.home__user__component {
+  width: $default-width;
+  height: $default-height-3;
+  margin: $div-center;
+  background-color: $text-color-1;
+
+  
+
+  .welcome {
+    height: 20vh;
+    h1 {
+      font-family: $font-webiste;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-left: 40px;
+      position: relative;
+      top:75px;
+    }
+
+  }
+
+  .central-itens {
+    h1 {
+      font-family: $font-webiste;
+      font-size: 1.4rem;
+      margin-left: 40px;
+      font-weight: 400;
+      color: $website-theme;
+    }
+
+
+  }
+
+  .down-itens {
+
+    h1 {
+      font-family: $font-webiste;
+      font-size: 1.4rem;
+      margin-left: 40px;
+      font-weight: 400;
+      color: $website-theme;
+    }
+  }
+
+  .docs-btn {
+    background-color: $website-theme;
+    padding: 10px;
+    height: 45px;
+    width: 200px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    color: $background-color;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 20px;
+  }
+
+ 
+}
+
+  //KEYS PAGE
+.keys__user__component {
+  width: $default-width;
+  height: $default-height;
+  margin: $div-center;
+  background-color: $text-color-1;
+
+  h1 {
+    font-family: $font-webiste;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-left: 40px;
+    position: relative;
+    top:75px;
+  }
+
+  .keys-style {
+    color: $website-theme;
+    font-weight: bold;
+    margin-bottom: 30px;
+  }
+
+  .status-account-style{
+    font-weight: 300;
+    margin-bottom: 30px;
+
+    .activities-status {
+      font-weight: bolder;
+      color: green;
+    }
+  }
+
+  .clip-key-number{
+  
+      font-weight: 300;
+   
+    i {
+      color: $website-theme;
+    }
+
+    span {
+      background-color: rgb(211, 207, 207);
+      padding: 8px;
+      border-radius: 3px;
+    }
+  }
+
+  
+}
+
+//ACTIVITIES PAGE
+.activities__user__component {
+  width: $default-width;
+  height: $default-height;
+  margin: $div-center;
+  background-color: $text-color-1;
+
+   h1 {
+    font-family: $font-webiste;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-left: 40px;
+    position: relative;
+    top:75px;
+    color: $website-theme;
+
+   }
+}

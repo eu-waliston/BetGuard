@@ -1,8 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;1,100;1,200;1,300;1,400&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Caprasimo&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-$font-webiste: "Poppins", sans-serif;
-$font-beauty: "Caprasimo", cursive;
+$font-webiste: "Roboto", sans-serif;
 $website-theme: #f39300;
 $background-color: #f5f5f5;
 $text-color-1: #fff;
@@ -11,6 +9,7 @@ $text-color-1: #fff;
 $default-height: 100vh;
 $default-height-1: 40vh;
 $default-height-2: 260vh;
+$default-height-3: 160vh;
 $default-width: 68%;
 $div-center: 0 auto;
 

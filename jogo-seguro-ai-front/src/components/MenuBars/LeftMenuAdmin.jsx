@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./LeftMenu.scss";
+import "./LeftMenuUser.scss";
 
 const LeftMenu = () => {
   const [nav, setNav] = useState(false);
