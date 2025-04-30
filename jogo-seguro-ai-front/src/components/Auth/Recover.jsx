@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import "./User.scss";
 import iconIMG from './jogo_seguro_IA_logo.png';
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const { register, handleSubmit } = useForm();
@@ -19,7 +20,8 @@ const Login = () => {
         <h3 className="greetings">Esqueceu a sua senha ? <br /> não se preocupe !</h3>
         <form onSubmit={handleSubmit(onSubmit)}>
           <input type="email" {...register("Email")} placeholder="Email" />
-          <button type="submit">Enviar</button>
+          <Link to={"/"}>
+          <button type="submit">Enviar</button></Link>
         </form>
       </div>
     </div>

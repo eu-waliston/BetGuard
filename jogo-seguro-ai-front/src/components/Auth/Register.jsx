@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import iconIMG from './jogo_seguro_IA_logo.png';
 import "./User.scss";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Register = () => {
   const { register, handleSubmit } = useForm();
@@ -20,7 +20,10 @@ const Register = () => {
           <input {...register("email")} placeholder="Email" type="email" />
           <input {...register("usuario")} placeholder="Senha" type="password" />
           <input {...register("dat-nasc")} type="date" />
-          <button type="submit">Cadastrar</button>
+          <Link to={"/"}>
+            <button type="submit">Cadastrar</button>
+          </Link>
+        
         </form>
       </div>
     </div>
