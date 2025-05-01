@@ -10,12 +10,14 @@ import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 const Container = styled.div`
   padding: 40px;
   font-family: 'Roboto', sans-serif;
-  font-weight: 400;
+  font-weight: 300;
 `;
 
 const Title = styled.h2`
   font-size: 22px;
   margin-bottom: 30px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
 `;
 
 const Table = styled.table`
@@ -29,6 +31,8 @@ const Table = styled.table`
 const Thead = styled.thead`
   background: #f39300;
   color: white;
+  font-weight: 300;
+
 `;
 
 const Tbody = styled.tbody`
@@ -121,7 +125,7 @@ const UserManagementAdminPage = () => {
             <AdminLeftMenu />
             <div className={"user_management__admin__component"} id="home__user">
                 <Container>
-                    <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300' }}>Gestão de Usuários</strong></Title>
+                    <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300',  }}>Gestão de Usuários</strong></Title>
                     <h3 style={{ color: '#f39300', marginBottom: 16 }}>Usuários Cadastrados</h3>
 
                     <Table>
