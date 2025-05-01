@@ -3,7 +3,7 @@ import "./Admin.scss";
 import styled from 'styled-components';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 
-
+import axios from 'axios';
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 
 const PageWrapper = styled.div`
@@ -80,7 +80,30 @@ const pieData = [
 ];
 
 const HomeAdminPage = () => {
+    const userId = 'admin';
 
+    const handleGenerateReport = async () => {
+        try {
+            const response = await axios.get(`http://localhost:3000/api/reports/${userId}`, {
+                headers: {
+                    'x-api-key': 'SUA_API_KEY_AQUI' // se for necessário
+                },
+                responseType: 'blob' // caso seja PDF
+            });
+
+            // cria o link p/ download
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `relatorio_${userId}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (error) {
+            console.error("Erro ao gerar relatório:", error);
+            alert("Erro ao gerar relatório.");
+        }
+    };
 
     return (
         <>
@@ -120,7 +143,7 @@ const HomeAdminPage = () => {
                         </ChartContainer>
                     </Section>
 
-                    <GenerateButton>Gerar Relatório</GenerateButton>
+                    <GenerateButton  onClick={handleGenerateReport}>Gerar Relatório</GenerateButton>
                 </PageWrapper>
             </div>
         </>
