@@ -1,12 +1,21 @@
 import React from "react";
 import "./Admin.scss";
 
+import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
+
 const HomeAdminPage = () => {
 
 
     return (
-        <div className={"home__user__component"} id="home__user">
+        <>
+            <AdminLeftMenu />
+            <div className={"home__admin__component"} id="home__user">
 
-        </div>
+            </div>
+        </>
+
+
     )
 }
+
+export default HomeAdminPage;
