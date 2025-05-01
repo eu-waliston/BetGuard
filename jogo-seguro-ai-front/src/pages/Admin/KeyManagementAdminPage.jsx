@@ -110,6 +110,7 @@ const KeyManagementAdminPage = () => {
 
     const [showDelete, setShowDelete] = useState(false);
     const [showEdit, setShowEdit] = useState(false);
+    const [showEditKey, setShowEditKey] = useState(false);
 
 
     return (
@@ -124,6 +125,43 @@ const KeyManagementAdminPage = () => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                         <div></div>
                         <Button onClick={() => setShowEdit(true)}>+ Nova Chave</Button>
+                        {/* Modal Editar */}
+                        <ModalOverlay show={showEdit}>
+                            <Modal>
+                                <h3>Editar Chave</h3>
+                                <form style={{ marginTop: 20 }}>
+                                    <label>
+                                        Função:
+                                        <select style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}>
+                                            <option value="cliente">Cliente</option>
+                                            <option value="admin">Admin</option>
+                                            <option value="teste">Teste</option>
+                                        </select>
+                                    </label>
+
+                                    <label>
+                                        Nova Data de Expiração:
+                                        <input
+                                            type="date"
+                                            style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}
+                                        />
+                                    </label>
+
+                                    <label>
+                                        Status:
+                                        <select style={{ marginTop: 8, marginBottom: 20, padding: 8, width: '100%' }}>
+                                            <option value="true">Ativa ✅</option>
+                                            <option value="false">Inativa ❌</option>
+                                        </select>
+                                    </label>
+
+                                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                                        <Button onClick={() => setShowEdit(false)} type="button">Cancelar</Button>
+                                        <Button type="submit" style={{ marginLeft: 10 }}>Salvar Alterações</Button>
+                                    </div>
+                                </form>
+                            </Modal>
+                        </ModalOverlay>
                     </div>
 
                     <Table>
@@ -165,12 +203,12 @@ const KeyManagementAdminPage = () => {
                     </ModalOverlay>
 
                     {/* Modal Editar */}
-                    <ModalOverlay show={showEdit}>
+                    <ModalOverlay show={showEditKey}>
                         <Modal>
                             <h3>Nova Chave ou Edição</h3>
                             <p>(Ações de criar ou editar chave aqui)</p>
                             <div style={{ marginTop: 20 }}>
-                                <Button onClick={() => setShowEdit(false)}>Fechar</Button>
+                                <Button onClick={() => setShowEditKey(false)}>Fechar</Button>
                             </div>
                         </Modal>
                     </ModalOverlay>
