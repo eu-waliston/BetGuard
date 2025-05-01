@@ -1,26 +1,99 @@
-import React from "react";
 import "./User.scss";
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
+import { Clipboard } from 'lucide-react';
+import axios from 'axios';
 
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
 
+const PageWrapper = styled.div`
+  padding: 32px;
+  font-family: 'Roboto', sans-serif;
+`;
+
+const Title = styled.h2`
+  font-weight: 500;
+  font-size: 22px;
+  color: #f39300;
+  margin-bottom: 16px;
+`;
+
+const Subtitle = styled.p`
+  font-size: 18px;
+  margin-bottom: 12px;
+  span {
+    font-weight: 600;
+    color: green;
+  }
+`;
+
+const KeyContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const ApiKeyInput = styled.input`
+  background: #e0e0e0;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 16px;
+  width: 350px;
+  color: #333;
+  font-family: monospace;
+`;
+
+const CopyButton = styled.button`
+  background: none;
+  border: none;
+  color: #f39300;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+`;
+
 const KeysUserPage = () => {
-    const status = "ATIVA"
-    const keyNumber = "sfjsdlkfsjlksjlskjslksjlskfjslkksjfls"
+    const [apiKey, setApiKey] = useState('');
 
-    // aqui ele vai pegar os status no banco de tiver conta retora chave se n retorna mensagem )
-    // com botão de assinatura que manda msg pro adm ou pag de planos)
+    useEffect(() => {
+        async function fetchKey() {
+            try {
+                const response = await axios.get('http://localhost:3000/api/user/apikey', {
+                    headers: {
+                        'Authorization': 'Bearer TOKEN_DO_USUARIO', // ou x-api-key
+                    }
+                });
+                setApiKey(response.data.key);
+            } catch (error) {
+                console.error('Erro ao buscar chave:', error);
+            }
+        }
 
-    // obs fazer o botão de copiar pegara chave no banco de dados tambem
+        fetchKey();
+    }, [])
+
+    const handleCopy = () => {
+        navigator.clipboard.writeText(apiKey);
+        alert("Chave copiada!");
+    };
     return (
         <>
             <UserLeftMenu />
             <div className={"keys__user__component"} id="keys__user">
-                <h1 className="keys-style">Minhas Chaves</h1>
-                <h1 className="status-account-style">Sua asinatura encontra-se: <span className="activities-status">{status}</span></h1>
-                <div>
-                    <h1 className="clip-key-number">Chave: <span>{keyNumber}</span> <i class="fa-solid fa-copy"></i></h1>
-                    
-                </div>
+                <PageWrapper>
+                    <Title>Minhas Chaves</Title>
+                    <Subtitle>Sua assinatura encontra-se: <span>ATIVA</span></Subtitle>
+                    <KeyContainer>
+                        <ApiKeyInput value={apiKey} readOnly />
+                        <CopyButton onClick={handleCopy}>
+                            <Clipboard size={20} />
+                        </CopyButton>
+                    </KeyContainer>
+                </PageWrapper>
             </div>
         </>
     )
