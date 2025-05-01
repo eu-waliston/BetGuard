@@ -1,6 +1,36 @@
 @import "../../utilities/variables.scss";
 
 .LeftMenu-Component {
+
+  .leftmenu--iten {
+    position: relative;
+  
+    .active-indicator {
+      position: absolute;
+      left: -6px; // ajuste conforme layout
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      background-color: #f39300; // cor laranja
+      border-radius: 50%;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+
+
+
   height: 100vh;
   width: 350px;
   background-color: $background-color;
@@ -68,6 +98,34 @@
 }
 
 .LeftMenu-Component-clicked {
+
+
+  .leftmenu--iten {
+    position: relative;
+  
+    .active-indicator {
+      position: absolute;
+      left: -6px; // ajuste conforme layout
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      background-color: #f39300; // cor laranja
+      border-radius: 50%;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
   height: 100vh;
   width: 70px;
   background-color: $background-color;

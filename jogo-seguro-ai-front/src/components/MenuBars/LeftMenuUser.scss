@@ -5,6 +5,32 @@
 }
 
 .LeftMenu-Component {
+  .leftmenu--iten {
+    position: relative;
+
+    .active-indicator {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      background-color: #f39300; // mesma cor dos ícones
+      border-radius: 50%;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
   height: 100vh;
   width: 350px;
   background-color: $background-color;
@@ -71,16 +97,41 @@
 
     #out--icon {
       position: relative;
-      top:250px;
+      top: 250px;
     }
   }
 }
 
 .LeftMenu-Component-clicked {
+  .leftmenu--iten {
+    position: relative;
+
+    .active-indicator {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      background-color: #f39300; // mesma cor dos ícones
+      border-radius: 50%;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
 
   #out--icon {
     position: relative;
-    top:250px;
+    top: 250px;
   }
 
   height: 100vh;
