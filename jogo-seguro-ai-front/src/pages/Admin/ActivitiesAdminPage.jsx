@@ -10,7 +10,7 @@ const HomeAdminPage = () => {
         <>
             <AdminLeftMenu />
             <div className={"activities__admin__component"} id="home__user">
-
+            
             </div>
         </>
 
