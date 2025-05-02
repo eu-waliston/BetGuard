@@ -23,11 +23,16 @@ const Login = () => {
 
       const result = await response.json();
 
-    
+
       if (!response.ok) {
         alert(result.error || "Erro ao fazer login");
         return;
       }
+
+      // ✅ Salvar dados no localStorage ou sessionStorage
+      localStorage.setItem("token", result.token);
+      localStorage.setItem("userId", result.userId);
+      localStorage.setItem("role", result.role);
 
       // ✅ Redirecionamento por role
       if (result.role === "admin") {
