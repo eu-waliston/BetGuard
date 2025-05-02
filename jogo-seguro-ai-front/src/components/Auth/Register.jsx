@@ -19,7 +19,6 @@ const Register = () => {
           <input {...register("usuario")} placeholder="Usuario" />
           <input {...register("email")} placeholder="Email" type="email" />
           <input {...register("usuario")} placeholder="Senha" type="password" />
-          <input {...register("dat-nasc")} type="date" />
           <Link to={"/"}>
             <button type="submit">Cadastrar</button>
           </Link>

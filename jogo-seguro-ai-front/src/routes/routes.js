@@ -28,8 +28,8 @@ const AllRoutes = () => {
       <Routes>
         {/* AUTH */}
         <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/recover" element={<Recover />} />
+        <Route path="/jogo-seguro-ai/register" element={<Register />} />
+        <Route path="/jogo-seguro-ai/recover" element={<Recover />} />
 
         {/* USER */}
         <Route path="/jogo-seguro-ai/user-home-page" element={<HomeUserPage />} />

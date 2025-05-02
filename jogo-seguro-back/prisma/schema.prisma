@@ -41,18 +41,24 @@ model Aposta {
 model Questionario {
   id        Int      @id @default(autoincrement())
   userId    String   @map("user_id")
-  responses String    @db.Text
+  responses String   @db.Text
   timestamp DateTime @default(now())
 
   @@index([userId])
   @@map("questionarios")
 }
 
+enum Role {
+  admin
+  user
+}
+
 model User {
   id       Int    @id @default(autoincrement())
   username String
   password String
-  
+  email    String @default("")
+  role     Role   @default(user) // valor padrão: "user"
 }
 
 model ApiKey {
@@ -65,13 +71,13 @@ model ApiKey {
 }
 
 model Relatorio {
-  id         Int      @id @default(autoincrement())
-  userId     String   @map("user_id")
-  type       String   // Tipo de relatório (ex: "mensal", "semanal", "customizado")
+  id          Int      @id @default(autoincrement())
+  userId      String   @map("user_id")
+  type        String // Tipo de relatório (ex: "mensal", "semanal", "customizado")
   periodStart DateTime
   periodEnd   DateTime
-  filePath   String   // Caminho do arquivo gerado (opcional) ou link
-  createdAt  DateTime @default(now())
+  filePath    String // Caminho do arquivo gerado (opcional) ou link
+  createdAt   DateTime @default(now())
 
   @@index([userId])
   @@map("relatorios")

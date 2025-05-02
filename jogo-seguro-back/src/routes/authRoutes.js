@@ -37,6 +37,10 @@ const { createUser } = require("../models/userModel");
  *                 type: string
  *                 description: Senha do usuário
  *                 example: senhaSegura
+ *               email:
+ *                 type: string
+ *                 description: Senha do usuário
+ *                 example: email.teste@gmail.com
  *     responses:
  *       201:
  *         description: Usuário registrado com sucesso
@@ -46,15 +50,15 @@ const { createUser } = require("../models/userModel");
  *         description: Erro ao registrar o usuário
  */
 router.post('/api/register', async (req, res) => {
-    const { username, password } = req.body;
+    const {username, password, email } = req.body;
 
-    if (!username || !password) {
-        return res.status(400).json({ message: 'Username e senha são obrigatórios' });
+    if (!username || !password || !email) {
+        return res.status(400).json({ message: 'Username,senha  e email são obrigatórios' });
     }
 
     try {
         const hashedPassword = await bcrypt.hash(password, 10); // Usando um salt de 10
-        await createUser(username, hashedPassword);
+        await createUser(username, hashedPassword, email);
         res.status(201).json({ message: 'Usuário registrado com sucesso' });
     } catch (err) {
         res.status(500).json({ message: 'Erro ao registrar o usuário', error: err.message });

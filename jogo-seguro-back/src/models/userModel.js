@@ -1,9 +1,9 @@
 const db = require('../../DB-Connection/DB-Connection');
 
 // Criar usuário
-async function createUser(username, password) {
-    const query = 'INSERT INTO User (username, password) VALUES (?, ?)';
-    await db.query(query, [username, password]);
+async function createUser(username, password, email) {
+    const query = 'INSERT INTO User (username, password,email) VALUES (?,?,?)';
+    await db.query(query, [username, password, email]);
 }
 
 // Obter usuário por nome

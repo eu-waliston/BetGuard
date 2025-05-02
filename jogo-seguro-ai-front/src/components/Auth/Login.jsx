@@ -1,14 +1,45 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { FaLock, FaUserAlt } from "react-icons/fa"
+import { FaLock, FaUserAlt } from "react-icons/fa";
 import iconIMG from './jogo_seguro_IA_logo.png';
-
 import "./User.scss";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const { register, handleSubmit } = useForm();
-  const onSubmit = (data) => console.log(data);
+  const navigate = useNavigate();
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch("http://localhost:1330/api/login/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: data.usuario,
+          password: data.senha,
+          role: data.role
+        })
+      });
+
+      const result = await response.json();
+
+    
+      if (!response.ok) {
+        alert(result.error || "Erro ao fazer login");
+        return;
+      }
+
+      // ✅ Redirecionamento por role
+      if (result.role === "admin") {
+        navigate("/jogo-seguro-ai/admin-home-page");
+      } else {
+        navigate("/jogo-seguro-ai/user-home-page");
+      }
+    } catch (error) {
+      console.error("Erro na requisição:", error);
+      alert("Erro ao conectar com o servidor");
+    }
+  };
 
   return (
     <div className="form-container">
@@ -21,13 +52,12 @@ const Login = () => {
           <FaUserAlt className="icon-style" />
           <input {...register("usuario")} placeholder="Usuario" />
           <FaLock className="icon-style" />
-          <input {...register("usuario")} placeholder="Senha" type="password" />
-          <p ><Link className="rs" to={"/jogo-seguro-ai/recover"}>esqueceu a senha?</Link></p>
-          <Link to={"/jogo-seguro-ai/user-home-page"}>
-            <button type="submit">Entrar</button>
-          </Link>
+          <input {...register("senha")} placeholder="Senha" type="password" />
+          <p><Link className="rs" to={"/jogo-seguro-ai/recover"}>esqueceu a senha?</Link></p>
 
+          <button type="submit">Entrar</button>
         </form>
+
         <h4 className="new__account">
           Ainda não é usuario ? &nbsp;
           <span><Link className="span-res" to={"/jogo-seguro-ai/register"}>crie sua conta</Link></span>

@@ -17,7 +17,7 @@ const swaggerSpec = swaggerJsDoc(options);
 
 function swaggerDocs(app) {
   app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-  console.log("📑 Documentação disponível em: http://localhost:3000/api/docs");
+  console.log("📑 Documentação disponível em: http://localhost:1330/api/docs");
 }
 
 module.exports = swaggerDocs;
