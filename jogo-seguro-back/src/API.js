@@ -7,7 +7,7 @@ const limiter = require("./middlewares/limiterMiddleware");
 const logger = require('./config/loggerConfig');
 const connectDB = require("../DB-Connection/DB-Connection");
 
-
+const betsRoutes = require("./routes/betRoutes")
 const apiKeyRoutes = require("./routes/apiKeyRoutes");
 const riskAssessmentRoutes = require('./routes/riskAssessmentRoutes');
 const authRoutes = require("./routes/authRoutes");
@@ -46,6 +46,7 @@ app.use("/", reportRoutes);
 app.use("/", questionnaireRoute);
 app.use("/", integratedBetRoutes);
 app.use("/", recoverRoutes);
+app.use("/", betsRoutes)
 
 
 // Documentação

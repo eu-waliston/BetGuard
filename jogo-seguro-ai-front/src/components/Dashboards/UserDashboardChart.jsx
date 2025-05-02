@@ -21,8 +21,8 @@ export default function UserDashboardChart() {
     async function fetchKey() {
       try {
         const response = await axios.get(`http://localhost:1330/api/get-all-deposits`);
-        setChartData(response || null);
-        console.log(chartData.data);
+
+        setChartData(response.data);
         
       } catch (error) {
         console.error('Erro ao buscar chave:', error);
@@ -41,8 +41,8 @@ export default function UserDashboardChart() {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Line type="monotone" dataKey="deposito" stroke="#f39300" name="Depósitos" />
-          <Line type="monotone" dataKey="aposta" stroke="#0a0a23" name="Apostas" />
+          <Line type="monotone" dataKey="value" stroke="#f39300" name="Depósitos" />
+          <Line type="monotone" dataKey="value" stroke="#0a0a23" name="Apostas" />
         </LineChart>
       </ResponsiveContainer>
     </ChartWrapper>

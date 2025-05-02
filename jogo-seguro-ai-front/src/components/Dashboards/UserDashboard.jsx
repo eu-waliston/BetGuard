@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../../utilities/variables.scss"
 import styled from "styled-components";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
    PieChart, Pie, Cell
 } from "recharts";
+import axios from "axios";
+
 
 // Dados fictícios
 const depositApostaData = [
@@ -50,6 +52,25 @@ const Title = styled.h3`
 `;
 
 export default function UserDashboard() {
+
+  const [chartData, setChartData] = useState([]);
+
+  useEffect(() => {
+    async function fetchKey() {
+      try {
+        const response = await axios.get(`http://localhost:1330/api/get-all-deposits`);
+
+        setChartData(response.data);
+        
+      } catch (error) {
+        console.error('Erro ao buscar chave:', error);
+      }
+    }
+
+    fetchKey();
+  }, []);
+
+
   return (
     <DashboardContainer>
       <ChartBox>
