@@ -58,8 +58,8 @@ router.post('/api/register', async (req, res) => {
 
     try {
         const hashedPassword = await bcrypt.hash(password, 10); // Usando um salt de 10
-        await createUser(username, hashedPassword, email);
-        res.status(201).json({ message: 'Usuário registrado com sucesso' });
+        const novoUsuario = await createUser(username, hashedPassword, email);
+        res.status(201).json(novoUsuario) ;
     } catch (err) {
         res.status(500).json({ message: 'Erro ao registrar o usuário', error: err.message });
     }
