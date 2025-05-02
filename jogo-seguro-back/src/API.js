@@ -6,8 +6,9 @@ const helmet = require("helmet");
 const limiter = require("./middlewares/limiterMiddleware");
 const logger = require('./config/loggerConfig');
 const connectDB = require("../DB-Connection/DB-Connection");
-const apiKeyRoutes = require("./routes/apiKeyRoutes");
 
+
+const apiKeyRoutes = require("./routes/apiKeyRoutes");
 const riskAssessmentRoutes = require('./routes/riskAssessmentRoutes');
 const authRoutes = require("./routes/authRoutes");
 const sessionRoutes = require("./routes/sessionRoutes");
@@ -17,6 +18,7 @@ const swaggerDocs = require("./config/swaggerConfig");
 const questionnaireRoute = require("./routes/questionnaireRoutes");
 const { generalLimiter } = require("./middlewares/rateLimiterMiddleware");
 const integratedBetRoutes = require('./routes/integratedBetRoutes');
+const recoverRoutes = require("./routes/recoverRoutes");
 
 const app = express();
 
@@ -37,12 +39,13 @@ app.use(generalLimiter)
 // ROTAS:
 app.use("/", apiKeyRoutes);
 app.use("/", authRoutes);
-app.use('/', riskAssessmentRoutes);
-app.use('/', sessionRoutes);
+app.use("/", riskAssessmentRoutes);
+app.use("/", sessionRoutes);
 app.use("/", depositRoutes);
 app.use("/", reportRoutes);
 app.use("/", questionnaireRoute);
-app.use('/', integratedBetRoutes);
+app.use("/", integratedBetRoutes);
+app.use("/", recoverRoutes);
 
 
 // Documentação
