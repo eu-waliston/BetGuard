@@ -68,6 +68,9 @@ model ApiKey {
   expiresAt DateTime
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
+  userId    Int       @map("user_id")
+
+  @@index([userId])
 }
 
 model Relatorio {

@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { createApiKey } = require("../controller/apiKeyController");
+const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyController");
 /**
  * @swagger
  * tags:
@@ -48,9 +48,57 @@ const { createApiKey } = require("../controller/apiKeyController");
  *                   format: date-time
  *                 role:
  *                   type: string
+ *                 userId:
+ *                   type: string
  *       500:
  *         description: Erro interno ao gerar a chave
  */
 router.post("/api/keygen", createApiKey);
+
+
+/**
+ * @swagger
+ * /api/keygen/{id}:
+ *   get:
+ *     summary: Busca uma API key pelo ID do usuário
+ *     description: Retorna a chave de API associada a um usuário específico.
+ *     tags:
+ *       - API Key
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID do usuário
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Sucesso. Retorna os dados da chave de API.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                 key:
+ *                   type: string
+ *                 userId:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *       404:
+ *         description: API key não encontrada para esse usuário.
+ *       500:
+ *         description: Erro interno no servidor.
+ */
+router.get("/api/keygen/:id", getApiKeyByUserId)
 
 module.exports = router;

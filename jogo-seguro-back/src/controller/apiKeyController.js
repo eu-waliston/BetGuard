@@ -2,10 +2,18 @@ const { PrismaClient } = require("@prisma/client");
 const { v4: uuidv4 } = require("uuid");
 const prisma = new PrismaClient();
 
+/**
+ * Cria uma API Key vinculada a um usuário
+ * @route POST /api/apikeys
+ * @body { userId, role, days }
+ */
 async function createApiKey(req, res) {
-    const { role, days } = req.body;
+    const { role, days, userId } = req.body;
 
-    // Validação dos parâmetros
+    if (!userId) {
+        return res.status(400).json({ error: "Parâmetro 'userId' é obrigatório." });
+    }
+
     if (!role || typeof role !== "string") {
         return res.status(400).json({ error: "Parâmetro 'role' é obrigatório e deve ser uma string." });
     }
@@ -19,7 +27,12 @@ async function createApiKey(req, res) {
 
     try {
         const apiKey = await prisma.apiKey.create({
-            data: { key, role, expiresAt }
+            data: {
+                key,
+                role,
+                expiresAt,
+                userId
+            }
         });
 
         return res.status(201).json({
@@ -27,7 +40,8 @@ async function createApiKey(req, res) {
             data: {
                 key: apiKey.key,
                 expiresAt: apiKey.expiresAt,
-                role: apiKey.role
+                role: apiKey.role,
+                userId: apiKey.userId
             }
         });
     } catch (error) {
@@ -36,4 +50,25 @@ async function createApiKey(req, res) {
     }
 }
 
-module.exports = { createApiKey };
+async function getApiKeyByUserId(req, res) {
+    const { userId } = req.params;
+
+    try {
+        const keyData = await prisma.apiKey.findFirst({
+            where: { userId },
+            include: { user: true }
+        });
+
+        if (!keyData) {
+            return res.status(404).send({ message: 'API key not found for this user.' });
+        }
+
+        res.status(200).send(keyData);
+    } catch (error) {
+        console.error(error);
+        res.status(500).send({ message: 'Internal server error.' });
+    }
+}
+
+
+module.exports = { createApiKey , getApiKeyByUserId};
