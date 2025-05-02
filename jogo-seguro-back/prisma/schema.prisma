@@ -59,6 +59,8 @@ model User {
   password String
   email    String @default("")
   role     Role   @default(user) // valor padrão: "user"
+
+  apiKeys ApiKey[] // <- Relação com ApiKey
 }
 
 model ApiKey {
@@ -68,7 +70,8 @@ model ApiKey {
   expiresAt DateTime
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
-  userId    Int       @map("user_id")
+  userId    Int      @map("user_id")
+  user      User     @relation(fields: [userId], references: [id])
 
   @@index([userId])
 }

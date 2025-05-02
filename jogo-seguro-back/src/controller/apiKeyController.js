@@ -26,6 +26,7 @@ async function createApiKey(req, res) {
     const expiresAt = new Date(Date.now() + Number(days) * 24 * 60 * 60 * 1000);
 
     try {
+
         const apiKey = await prisma.apiKey.create({
             data: {
                 key,

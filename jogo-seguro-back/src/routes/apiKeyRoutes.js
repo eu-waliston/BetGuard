@@ -31,6 +31,10 @@ const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyControl
  *                 type: integer
  *                 description: Quantidade de dias para expiração
  *                 example: 30
+ *               userId:
+ *                 type: integer
+ *                 description: ID do usuário
+ *                 example: 30
  *     responses:
  *       201:
  *         description: Chave criada com sucesso
