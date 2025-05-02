@@ -27,8 +27,12 @@ const { integratedBetHandler } = require('../controller/integratedBetController'
  *             properties:
  *               userId:
  *                 type: string
+ *                 description: ID do usuário
+ *                 example: "1"
  *               betValue:
  *                 type: number
+ *                 description: Valor da Aposta
+ *                 example: 100.50
  *     responses:
  *       201:
  *         description: Aposta registrada e questionário retornado.

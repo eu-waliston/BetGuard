@@ -27,6 +27,10 @@ const { createDeposit, getAllDeposits } = require('../controller/depositControll
  *                 type: number
  *                 description: Valor do depósito
  *                 example: 100.50
+ *               userID:
+ *                  type: String
+ *                  description: ID do usuário
+ *                  example: "1"
  *     responses:
  *       201:
  *         description: Depósito registrado com sucesso
