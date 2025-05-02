@@ -59,7 +59,6 @@ const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyControl
  */
 router.post("/api/keygen", createApiKey);
 
-
 /**
  * @swagger
  * /api/keygen/{id}:
