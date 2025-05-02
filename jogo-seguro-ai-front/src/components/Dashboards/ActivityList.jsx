@@ -6,6 +6,7 @@ import {
   PieChart, Pie, Cell, Legend
 } from 'recharts';
 import "./Dash.scss"
+import axios from "axios";
 
 const ActivityWrapper = styled.div`
   padding: 24px;

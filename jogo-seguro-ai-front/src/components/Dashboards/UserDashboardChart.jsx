@@ -15,15 +15,16 @@ const ChartWrapper = styled.div`
 
 
 export default function UserDashboardChart() {
-  const [chartData, setChartData] = useState([]);
+  const [depositos, setDepositos] = useState([]);
+
 
   useEffect(() => {
     async function fetchKey() {
       try {
         const response = await axios.get(`http://localhost:1330/api/get-all-deposits`);
 
-        setChartData(response.data);
-        
+        setDepositos(response.data);
+
       } catch (error) {
         console.error('Erro ao buscar chave:', error);
       }
@@ -36,7 +37,7 @@ export default function UserDashboardChart() {
   return (
     <ChartWrapper>
       <ResponsiveContainer width="100%" height={300}>
-        <LineChart data={chartData}>
+        <LineChart data={depositos}>
           <XAxis dataKey="index" />
           <YAxis />
           <Tooltip />
