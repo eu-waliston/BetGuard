@@ -16,6 +16,7 @@ const ChartWrapper = styled.div`
 
 export default function UserDashboardChart({ userId }) {
   const [chartData, setChartData] = useState([]);
+  
 
   /**
    *   useEffect(() => {
@@ -54,7 +55,7 @@ export default function UserDashboardChart({ userId }) {
           <Tooltip />
           <Legend />
           <Line type="monotone" dataKey="deposito" stroke="#f39300" name="Depósitos" />
-          <Line type="monotone" dataKey="aposta" stroke="#0a0a23" name="Apostas" />
+          <Line type="monotone" dataKey="aposta" stroke="#0e0eca" name="Apostas" />
         </LineChart>
       </ResponsiveContainer>
     </ChartWrapper>

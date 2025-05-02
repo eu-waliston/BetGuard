@@ -50,7 +50,7 @@ const { createUser } = require("../models/userModel");
  *         description: Erro ao registrar o usuário
  */
 router.post('/api/register', async (req, res) => {
-    const {username, password, email } = req.body;
+    const { username, password, email } = req.body;
 
     if (!username || !password || !email) {
         return res.status(400).json({ message: 'Username,senha  e email são obrigatórios' });
@@ -59,7 +59,7 @@ router.post('/api/register', async (req, res) => {
     try {
         const hashedPassword = await bcrypt.hash(password, 10); // Usando um salt de 10
         const novoUsuario = await createUser(username, hashedPassword, email);
-        res.status(201).json(novoUsuario) ;
+        res.status(201).json(novoUsuario);
     } catch (err) {
         res.status(500).json({ message: 'Erro ao registrar o usuário', error: err.message });
     }
@@ -118,8 +118,9 @@ router.post('/api/login', loginLimiter, async (req, res) => {
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) return res.status(401).json({ message: 'Senha incorreta' });
 
-        const token = jwt.sign({ userId: user.id , role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
-        res.json({ message: 'Login bem-sucedido', token ,  role: user.role, userId: user.id });
+        const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        res.json({ message: 'Login bem-sucedido', token, role: user.role, userId: user.id });
+
     } catch (err) {
         res.status(500).json({ message: 'Erro no login', error: err.message });
     }

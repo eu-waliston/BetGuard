@@ -62,7 +62,8 @@ const KeysUserPage = () => {
     useEffect(() => {
         async function fetchKey() {
             try {
-                const response = await axios.get('http://localhost:3000/api/user/apikey', {
+                const userId = await axios.get(``)
+                const response = await axios.get(`http://localhost:1330/api/keygen/${userId}`, {
                     headers: {
                         'Authorization': 'Bearer TOKEN_DO_USUARIO', // ou x-api-key
                     }
