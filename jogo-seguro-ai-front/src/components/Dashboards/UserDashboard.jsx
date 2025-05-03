@@ -41,12 +41,40 @@ const Title = styled.h3`
 
 export default function UserDashboard() {
 
+  const API_ROUTE = "http://localhost:1330"
+
   const [chartData, setChartData] = useState([]);
+  const [userId, setUserId] = useState(null);
+  const [risk, setRisks] = useState([]);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem('userId'));
+    if (user) {
+      setUserId(user);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!userId) return;
+    async function fetchKey() {
+      try {
+        const response = await axios.get(`${API_ROUTE}/api/bets/${userId}`);
+        setRisks(response.data);
+        console.log(response.data);
+        
+      } catch (error) {
+        console.error('Erro ao buscar Apostas:', error);
+        setRisks(null);
+      } 
+    }
+
+    fetchKey();
+  }, [userId]);
 
   useEffect(() => {
     async function fetchKey() {
       try {
-        const response = await axios.get(`http://localhost:1330/api/get-all-deposits`);
+        const response = await axios.get(`${API_ROUTE}/api/get-all-deposits`);
 
         setChartData(response.data);
         console.log(chartData);
@@ -83,7 +111,7 @@ export default function UserDashboard() {
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
-              data={alertRiskData}
+              data={risk}
               dataKey="value"
               nameKey="name"
               cx="50%"
@@ -91,7 +119,7 @@ export default function UserDashboard() {
               outerRadius={100}
               label
             >
-              {alertRiskData.map((entry, index) => (
+              {risk.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={COLORS[index]} />
               ))}
             </Pie>

@@ -169,7 +169,6 @@ router.get('/api/reports', getAllReports);
  */
 router.get('/api/reports/pdf/:userId', generatePDFReport);
 
-
 /**
  * @swagger
  * tags:
