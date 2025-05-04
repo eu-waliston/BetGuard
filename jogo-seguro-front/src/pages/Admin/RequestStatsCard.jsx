@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
     PieChart,
@@ -8,6 +8,7 @@ import {
     ResponsiveContainer
 } from "recharts";
 
+// Cores para cada método
 const methodColors = {
     GET: "#8884d8",
     POST: "#82ca9d",
@@ -17,7 +18,8 @@ const methodColors = {
     Requisições: "#999999"
 };
 
-const getMethodCounts = (logs) => {
+// Contagem por método
+const countRequestMethods = (logs) => {
     const counts = {
         GET: 0,
         POST: 0,
@@ -37,36 +39,26 @@ const getMethodCounts = (logs) => {
 
     const total = logs.length;
 
-    const pieData = Object.entries(counts).map(([method, value]) => ({
-        name: method,
-        value
-    }));
+    const data = Object.entries(counts).map(([name, value]) => ({ name, value }));
+    data.push({ name: "Requisições", value: total });
 
-    pieData.push({name: "Requisições", value: total});
-
-    return pieData;
+    return data;
 };
 
 const RequestStatsCard = () => {
-    const API_ROUTE = "http://localhost:1330"
+    const API_ROUTE = "http://localhost:1330";
     const [pieData, setPieData] = useState([]);
-    const [userId, setUserId] = useState(null);
-
-    // user
-    useEffect(() => {
-        const user = JSON.parse(localStorage.getItem('userId'));
-        if (user) {
-            setUserId(user);
-        }
-    }, []);
 
     useEffect(() => {
         const fetchLogs = async () => {
             try {
+                const res = await axios.get(`${API_ROUTE}/api/logs`);
+                const logs = res.data.logs;
 
-                const res = await axios.get(`${API_ROUTE}/api/requests/${userId}`);
-                const formatted = getMethodCounts(res.data);
-                setPieData(formatted);
+                if (Array.isArray(logs)) {
+                    const formatted = countRequestMethods(logs);
+                    setPieData(formatted);
+                }
             } catch (err) {
                 console.error("Erro ao buscar logs:", err);
             }
@@ -75,7 +67,7 @@ const RequestStatsCard = () => {
         fetchLogs();
     }, []);
 
-    const COLORS = pieData.map(entry => methodColors[entry.name] || "#ccc");
+    const COLORS = pieData.map(entry => methodColors[entry.name] || "#cccccc");
 
     return (
         <div style={{
@@ -88,6 +80,7 @@ const RequestStatsCard = () => {
             boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
             padding: "24px"
         }}>
+            <h3 style={{ color: "#f39300", marginBottom: 16 }}>Estatísticas de Requisições</h3>
 
             <ResponsiveContainer width="100%" height={280}>
                 <PieChart>
@@ -101,10 +94,10 @@ const RequestStatsCard = () => {
                         label
                     >
                         {pieData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index]}/>
+                            <Cell key={`cell-${index}`} fill={COLORS[index]} />
                         ))}
                     </Pie>
-                    <Legend verticalAlign="middle" align="right" layout="vertical"/>
+                    <Legend verticalAlign="middle" align="right" layout="vertical" />
                 </PieChart>
             </ResponsiveContainer>
         </div>
