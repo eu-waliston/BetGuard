@@ -1,6 +1,11 @@
 const express = require("express");
 const router = express.Router();
 const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyController");
+
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+
+
 /**
  * @swagger
  * tags:
@@ -103,5 +108,62 @@ router.post("/api/keygen", createApiKey);
  *         description: Erro interno no servidor.
  */
 router.get("/api/keygen/:id", getApiKeyByUserId)
+
+/**
+ * @swagger
+ * /api/keys:
+ *   get:
+ *     summary: Retorna todas as chaves de API já geradas
+ *     tags:
+ *       - API Keys
+ *     responses:
+ *       200:
+ *         description: Lista de chaves de API
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: string
+ *                   key:
+ *                     type: string
+ *                   role:
+ *                     type: string
+ *                   expiresAt:
+ *                     type: string
+ *                     format: date-time
+ *                   isActive:
+ *                     type: boolean
+ *                   createdAt:
+ *                     type: string
+ *                     format: date-time
+ *                   userId:
+ *                     type: integer
+ *       500:
+ *         description: Erro interno ao buscar as chaves
+ */
+router.get('/api/keys', async (req, res) => {
+    try {
+        const keys = await prisma.apiKey.findMany({
+            select: {
+                id: true,
+                key: true,
+                role: true,
+                expiresAt: true,
+                isActive: true,
+                createdAt: true,
+                userId: true,
+            },
+        });
+
+        res.status(200).json(keys);
+    } catch (error) {
+        console.error('Erro ao buscar chaves:', error);
+        res.status(500).json({ error: 'Erro interno ao buscar chaves' });
+    }
+});
 
 module.exports = router;

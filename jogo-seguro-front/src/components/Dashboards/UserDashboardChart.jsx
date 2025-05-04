@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import styled from "styled-components";
-import fakeData from './userChartData.json';
 
 const ChartWrapper = styled.div`
   background: white;

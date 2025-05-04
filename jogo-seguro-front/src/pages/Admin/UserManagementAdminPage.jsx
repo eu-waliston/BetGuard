@@ -1,131 +1,79 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import "./Admin.scss";
-import styled from 'styled-components';
 import { Pencil, Trash2 } from 'lucide-react';
-import CreateUserModal from '../User/CreateUserModal';
-
-
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
-
-const Container = styled.div`
-  padding: 40px;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 300;
-`;
-
-const Title = styled.h2`
-  font-size: 22px;
-  margin-bottom: 30px;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 300;
-`;
-
-const Table = styled.table`
-  border-collapse: collapse;
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-`;
-
-const Thead = styled.thead`
-  background: #f39300;
-  color: white;
-  font-weight: 300;
-
-`;
-
-const Tbody = styled.tbody`
-  background: #f9f9f9;
-`;
-
-const Tr = styled.tr`
-  border-bottom: 1px solid #ddd;
-`;
-
-const Th = styled.th`
-  padding: 14px;
-  text-align: left;
-`;
-
-const Td = styled.td`
-  padding: 14px;
-`;
-
-const ActionBtn = styled.button`
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin-right: 8px;
-  color: #f39300;
-`;
-
-const AddUserButton = styled.button`
-  background: #f39300;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  font-size: 15px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-  margin-top: 20px;
-  cursor: pointer;
-`;
-
-// Dados simulados
-const mockUsers = [
-    {
-        username: 'user1',
-        role: 'admin',
-        status: 'ativo',
-        createdAt: '01/04/2025',
-    },
-    {
-        username: 'clienteTeste',
-        role: 'cliente',
-        status: 'ativo',
-        createdAt: '10/04/2025',
-    },
-];
+import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import CreateUserModal from '../User/CreateUserModal';
+import {
+    Tr,
+    Th,
+    Td,
+    ActionBtn,
+    Table,
+    Tbody,
+    Thead,
+    Title,
+    Container
+} from "./userManagementStyledComponents.js"
 
 const UserManagementAdminPage = () => {
-
-    const [users, setUsers] = useState([
-        { username: 'user1', role: 'admin', status: 'ativo', createdAt: '01/04/2025' },
-        { username: 'clienteTeste', role: 'cliente', status: 'ativo', createdAt: '10/04/2025' },
-    ]);
-
+    const [users, setUsers] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [editingUser, setEditingUser] = useState(null);
+    const [userToDelete, setUserToDelete] = useState(null); // Alterado de deleteIndex para objeto
 
-    const handleAddUser = (newUser) => {
-        if (editingUser !== null) {
-            const updated = users.map((u, idx) => idx === editingUser ? newUser : u);
-            setUsers(updated);
-            setEditingUser(null);
-        } else {
-            setUsers([...users, newUser]);
+    const fetchUsers = async () => {
+        try {
+            const response = await axios.get("http://localhost:1330/api/users");
+            setUsers(response.data);
+        } catch (err) {
+            console.error("Erro ao buscar usuários:", err);
         }
-        setShowModal(false);
     };
 
-    const handleEdit = (index) => {
-        setEditingUser(index);
+    useEffect(() => {
+        fetchUsers();
+    }, []);
+
+    const handleAddUser = async (userData) => {
+        try {
+            if (editingUser) {
+                await axios.put(`http://localhost:1330/api/users/${editingUser.id}`, userData);
+            } else {
+                await axios.post("http://localhost:1330/api/users", userData);
+            }
+            fetchUsers();
+            setShowModal(false);
+            setEditingUser(null);
+        } catch (err) {
+            console.error("Erro ao salvar usuário:", err);
+        }
+    };
+
+    const handleEdit = (user) => {
+        setEditingUser(user);
         setShowModal(true);
     };
 
-    const handleDelete = (index) => {
-        const updated = users.filter((_, idx) => idx !== index);
-        setUsers(updated);
+    const handleDelete = async () => {
+        if (userToDelete) {
+            try {
+                await axios.delete(`http://localhost:1330/api/users/${userToDelete.id}`);
+                fetchUsers();
+                setUserToDelete(null);
+            } catch (err) {
+                console.error("Erro ao deletar usuário:", err);
+            }
+        }
     };
-
 
     return (
         <>
             <AdminLeftMenu />
             <div className={"user_management__admin__component"} id="home__user">
                 <Container>
-                    <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300',  }}>Gestão de Usuários</strong></Title>
+                    <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300' }}>Gestão de Usuários</strong></Title>
                     <h3 style={{ color: '#f39300', marginBottom: 16 }}>Usuários Cadastrados</h3>
 
                     <Table>
@@ -133,42 +81,44 @@ const UserManagementAdminPage = () => {
                             <Tr>
                                 <Th>Nome do Usuário</Th>
                                 <Th>Papel</Th>
-                                <Th>Status</Th>
-                                <Th>Criado em</Th>
+                                <Th>Email</Th>
                                 <Th>Ações</Th>
                             </Tr>
                         </Thead>
                         <Tbody>
-                            {users.map((user, idx) => (
-                                <Tr key={idx}>
+                            {users.map((user) => (
+                                <Tr key={user.id}>
                                     <Td>{user.username}</Td>
                                     <Td>{user.role}</Td>
-                                    <Td>{user.status}</Td>
-                                    <Td>{user.createdAt}</Td>
+                                    <Td>{user.email}</Td>
                                     <Td>
-                                        <ActionBtn onClick={() => handleEdit(idx)}><Pencil size={18} /></ActionBtn>
-                                        <ActionBtn onClick={() => handleDelete(idx)}><Trash2 size={18} /></ActionBtn>
+                                        <ActionBtn onClick={() => handleEdit(user)}><Pencil size={18} /></ActionBtn>
+                                        <ActionBtn onClick={() => setUserToDelete(user)}><Trash2 size={18} /></ActionBtn>
                                     </Td>
                                 </Tr>
                             ))}
                         </Tbody>
                     </Table>
 
-                    <AddUserButton onClick={() => { setEditingUser(null); setShowModal(true); }}>
-                        Cadastrar Novo Usuário
-                    </AddUserButton>
-
                     {showModal && (
                         <CreateUserModal
                             onClose={() => { setEditingUser(null); setShowModal(false); }}
                             onSave={handleAddUser}
-                            initialData={editingUser !== null ? users[editingUser] : null}
+                            initialData={editingUser}
+                        />
+                    )}
+
+                    {userToDelete && (
+                        <ConfirmDeleteModal
+                            username={userToDelete.username}
+                            onConfirm={handleDelete}
+                            onCancel={() => setUserToDelete(null)}
                         />
                     )}
                 </Container>
             </div>
         </>
     )
-}
+};
 
 export default UserManagementAdminPage;

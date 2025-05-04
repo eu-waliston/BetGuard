@@ -1,138 +1,135 @@
+/* eslint-disable no-unused-vars */
 import "./Admin.scss";
-import React, { useState } from 'react';
-import styled from 'styled-components';
+import React, { useState, useEffect } from 'react';
 import { Trash2, RefreshCw } from 'lucide-react';
 
+import axios from "axios";
 
+
+import { format } from 'date-fns'; // para formatar datas
+import ptBR from 'date-fns/locale/pt-BR'; // caso queira em português
+import { differenceInDays } from 'date-fns';
+
+import {
+    KeyContainer,
+    KeyTitle,
+    SectionTitle,
+    Table,
+    TH,
+    TD,
+    Button,
+    ActionBtn,
+    ModalOverlay,
+    Modal
+
+
+} from "./adminStyledComponents"
 
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 
-
-const Container = styled.div`
-  padding: 32px;
-`;
-
-const Title = styled.h2`
-  font-size: 22px;
-  margin-bottom: 16px;
-  color: #333;
-  font-family: "Roboto";
-    font-weight: 400;
-  span {
-    color: #f39300;
-    font-weight: bold;
-  }
-`;
-
-const SectionTitle = styled.h3`
-  font-size: 18px;
-  margin: 24px 0 16px;
-  color: #f39300;
-    font-family: "Roboto";
-`;
-
-const Table = styled.table`
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: #f9f9f9;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-`;
-
-const TH = styled.th`
-  padding: 12px;
-  background: #f39300;
-  color: white;
-  font-weight: 600;
-  text-align: left;
-    font-family: "Roboto";
-`;
-
-const TD = styled.td`
-  padding: 12px;
-  background: #fff;
-  border-top: 1px solid #eee;
-`;
-
-const Button = styled.button`
-  background: #f39300;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-  &:hover {
-    background: #d87e00;
-  }
-`;
-
-const ActionBtn = styled.button`
-  background: none;
-  border: none;
-  color: #f39300;
-  cursor: pointer;
-  margin-right: 8px;
-`;
-
-const ModalOverlay = styled.div`
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.5);
-  display: ${props => props.show ? "flex" : "none"};
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-`;
-
-const Modal = styled.div`
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  max-width: 400px;
-  text-align: center;
-`;
-
-const keysMock = [
-    {
-        id: 1,
-        key: 'sdsdkdjskdjskdskdjsd',
-        role: 'cliente',
-        status: 'Ativa ✅',
-        expires: '20/05/2025',
-    }
-];
-
 const KeyManagementAdminPage = () => {
 
+
+    const API_ROUTE = "http://localhost:1330"
+
+    const [keys, setKeys] = useState([]);
     const [showDelete, setShowDelete] = useState(false);
     const [showEdit, setShowEdit] = useState(false);
     const [showEditKey, setShowEditKey] = useState(false);
+
+    const [role, setRole] = useState("cliente");
+    const [days, setDays] = useState(30);
+    const [status, setStatus] = useState(true);
+    const [isCreating, setIsCreating] = useState(false);
+
+    const [selectedRole, setSelectedRole] = useState('cliente');
+    const [expireDays, setExpireDays] = useState(30);
+
+
+    useEffect(() => {
+        async function fetchKeys() {
+            try {
+                const response = await axios.get(`${API_ROUTE}/api/keys`);
+                const transformed = response.data.map(item => ({
+                    id: item.id,
+                    key: item.key,
+                    role: item.role,
+                    status: item.isActive ? 'Ativa ✅' : 'Inativa ❌',
+                    expires: format(new Date(item.expiresAt), 'dd/MM/yyyy', { locale: ptBR }),
+                }));
+                setKeys(transformed);
+            } catch (error) {
+                console.error('Erro ao buscar chaves:', error);
+            }
+        }
+
+        fetchKeys();
+    }, []);
+
+
+
+    async function handleCreateKey(e) {
+        e.preventDefault();
+        setIsCreating(true);
+
+        try {
+            await axios.post(`${API_ROUTE}/api/keygen`, {
+                role: selectedRole,  // Ex: 'cliente'
+                days: parseInt(expireDays, 10), // Ex: 30
+                userId: 1 // Ou algum valor fixo por enquanto, se você não estiver usando um usuário real
+            });
+
+            async function fetchKeys() {
+                try {
+                    const response = await axios.get(`${API_ROUTE}/api/keys`);
+                    const transformed = response.data.map(item => ({
+                        id: item.id,
+                        key: item.key,
+                        role: item.role,
+                        status: item.isActive ? 'Ativa ✅' : 'Inativa ❌',
+                        expires: format(new Date(item.expiresAt), 'dd/MM/yyyy', { locale: ptBR }),
+                    }));
+                    setKeys(transformed);
+                } catch (error) {
+                    console.error('Erro ao buscar chaves:', error);
+                }
+            }
+            fetchKeys();
+            setShowEdit(false);
+        } catch (err) {
+            console.error("Erro ao criar chave:", err);
+            alert("Erro ao criar chave. Verifique o console.");
+        } finally {
+            setIsCreating(false);
+        }
+    }
 
 
     return (
         <>
             <AdminLeftMenu />
             <div className={"key__admin__component"} id="home__user">
-                <Container>
-                    <Title>Bem-vindo ao Painel de <span>Gestão de Chaves</span></Title>
+                <KeyContainer>
+                    <KeyTitle>Bem-vindo ao Painel de <span>Gestão de Chaves</span></KeyTitle>
 
                     <SectionTitle>Chaves Cadastradas</SectionTitle>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                         <div></div>
                         <Button onClick={() => setShowEdit(true)}>+ Nova Chave</Button>
-                        {/* Modal Editar */}
+
+                        {/* Modal Criar Chave */}
                         <ModalOverlay show={showEdit}>
                             <Modal>
-                                <h3>Editar Chave</h3>
-                                <form style={{ marginTop: 20 }}>
+                                <h3>Criar Nova Chave</h3>
+
+                                <form onSubmit={handleCreateKey} style={{ marginTop: 20 }}>
                                     <label>
                                         Função:
-                                        <select style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}>
+                                        <select
+                                            value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)}
+                                            style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}
+                                        >
                                             <option value="cliente">Cliente</option>
                                             <option value="admin">Admin</option>
                                             <option value="teste">Teste</option>
@@ -140,16 +137,24 @@ const KeyManagementAdminPage = () => {
                                     </label>
 
                                     <label>
-                                        Nova Data de Expiração:
+                                        Dias de validade:
                                         <input
-                                            type="date"
+                                            placeholder="Dias de expiração"
+                                            type="number"
+                                            value={expireDays}
+                                            onChange={(e) => setDays(e.target.value)}
                                             style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}
+                                            min={1}
                                         />
                                     </label>
 
                                     <label>
                                         Status:
-                                        <select style={{ marginTop: 8, marginBottom: 20, padding: 8, width: '100%' }}>
+                                        <select
+                                            value={status}
+                                            onChange={(e) => setExpireDays(e.target.value)}
+                                            style={{ marginTop: 8, marginBottom: 20, padding: 8, width: '100%' }}
+                                        >
                                             <option value="true">Ativa ✅</option>
                                             <option value="false">Inativa ❌</option>
                                         </select>
@@ -157,7 +162,9 @@ const KeyManagementAdminPage = () => {
 
                                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                                         <Button onClick={() => setShowEdit(false)} type="button">Cancelar</Button>
-                                        <Button type="submit" style={{ marginLeft: 10 }}>Salvar Alterações</Button>
+                                        <Button type="submit" style={{ marginLeft: 10 }} disabled={isCreating}>
+                                            {isCreating ? 'Criando...' : 'Salvar Alterações'}
+                                        </Button>
                                     </div>
                                 </form>
                             </Modal>
@@ -175,7 +182,7 @@ const KeyManagementAdminPage = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {keysMock.map((item) => (
+                            {keys.map((item) => (
                                 <tr key={item.id}>
                                     <TD>{item.key}</TD>
                                     <TD>{item.role}</TD>
@@ -212,7 +219,7 @@ const KeyManagementAdminPage = () => {
                             </div>
                         </Modal>
                     </ModalOverlay>
-                </Container>
+                </KeyContainer>
             </div>
         </>
     )

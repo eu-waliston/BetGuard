@@ -1,75 +1,20 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import "./Admin.scss";
-import styled from 'styled-components';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 
 import axios from 'axios';
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 
-const PageWrapper = styled.div`
-  padding: 32px;
-  font-family: 'Roboto', sans-serif;
-`;
-
-const Title = styled.h2`
-  font-weight: 400;
-  font-size: 24px;
-  margin-bottom: 24px;
-  font-weight: 300;
-  span {
-    color: #f39300;
-    font-weight: 500;
-  }
-`;
-
-const Section = styled.div`
-  display: flex;
-  gap: 32px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-`;
-
-const ChartContainer = styled.div`
-  flex: 1;
-  min-width: 300px;
-  max-width: 600px;
-  background: white;
-  padding: 16px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-`;
-
-const SubTitle = styled.h3`
-  color: #f39300;
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 12px;
-`;
-
-const GenerateButton = styled.button`
-  background-color: #f39300;
-  color: white;
-  padding: 14px 28px;
-  border: none;
-  border-radius: 10px;
-  font-size: 18px;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-`;
+import {
+    PageWrapper,
+    Title,
+    ChartContainer,
+    Section,
+    SubTitle,
+    GenerateButton
+} from "./ActivitiesStyledComponets.js"
 
 const COLORS = ["#3366cc", "#e74c3c", "#f1c40f", "#27ae60", "#8e44ad"];
-
-// Dados fictícios
-const lineData = [
-    { date: '01', keys: 15, users: 30, alerts: 1 },
-    { date: '02', keys: 50, users: 55, alerts: 2 },
-    { date: '03', keys: 60, users: 100, alerts: 3 },
-    { date: '04', keys: 70, users: 90, alerts: 2 },
-    { date: '05', keys: 80, users: 50, alerts: 1 },
-    { date: '06', keys: 90, users: 20, alerts: 0 },
-    { date: '07', keys: 100, users: 100, alerts: 4 },
-];
 
 const pieData = [
     { name: 'POST', value: 9 },
@@ -80,8 +25,26 @@ const pieData = [
 ];
 
 const HomeAdminPage = () => {
-    const userId = 'admin';
 
+    const API_ROUTE = "http://localhost:1330"
+
+    const [userId, setUserId] = useState(null);
+
+    const [dashboardInfo, setDashboardInfo] = useState({
+        totalChaves: 0,
+        totalUsuarios: 0,
+        totalAlertas: 0,
+    });
+
+    const lineData = [
+        { date: '01', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '02', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '03', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '04', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '05', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '06', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+        { date: '07', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
+    ];
     const handleGenerateReport = async () => {
         try {
             const response = await axios.get(`http://localhost:3000/api/reports/${userId}`, {
@@ -104,6 +67,56 @@ const HomeAdminPage = () => {
             alert("Erro ao gerar relatório.");
         }
     };
+
+    //user id
+    useEffect(() => {
+        const user = JSON.parse(localStorage.getItem('userId'));
+        if (user) {
+            setUserId(user);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!userId) return;
+
+        async function fetchDashboardInfo() {
+            try {
+                const [chaves, usuarios, alertas] = await Promise.all([
+                    axios.get(`${API_ROUTE}/api/keygen/${userId}`),
+                    axios.get(`${API_ROUTE}/api/users`),
+                    axios.get(`${API_ROUTE}/api/alerts/${userId}`),
+                ]);
+
+
+                let totalChaves = 0;
+                const keyData = chaves.data.key;
+                if (Array.isArray(keyData)) {
+                    totalChaves = keyData.length;
+                } else if (typeof keyData === 'string') {
+                    totalChaves = keyData.split(/[\s,]+/).filter(Boolean).length;
+                }
+
+
+
+                setDashboardInfo({
+                    totalChaves,
+                    totalUsuarios: usuarios.data.length || 0,
+                    totalAlertas: alertas.data.length || 0,
+                });
+
+
+
+
+
+            } catch (err) {
+                console.error('Erro ao carregar dados do dashboard:', err);
+            }
+        }
+
+        fetchDashboardInfo();
+    }, [userId]);
+
+
 
     return (
         <>
