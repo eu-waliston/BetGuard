@@ -46,9 +46,10 @@ const HomeAdminPage = () => {
         { date: '06', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
         { date: '07', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
     ];
+
     const handleGenerateReport = async () => {
         try {
-            const response = await axios.get(`http://localhost:3000/api/reports/${userId}`, {
+            const response = await axios.get(`${API_ROUTE}/api/reports/pdf/${userId}`, {
                 headers: {
                     'x-api-key': 'SUA_API_KEY_AQUI' // se for necessário
                 },
