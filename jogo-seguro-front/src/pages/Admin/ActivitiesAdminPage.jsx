@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import "./Admin.scss";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend} from 'recharts';
+import RequestStatsCard from "./RequestStatsCard";
 
 import axios from 'axios';
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
@@ -143,19 +144,9 @@ const HomeAdminPage = () => {
 
                         <ChartContainer>
                             <SubTitle>Distribuição de Requisições</SubTitle>
-                            <ResponsiveContainer width="100%" height={300}>
-                                <PieChart>
-                                    <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
-                                        {pieData.map((entry, index) => (
-                                            <Cell key={`cell-${index}`} fill={COLORS[index]} />
-                                        ))}
-                                    </Pie>
-                                    <Legend verticalAlign="middle" align="right" />
-                                </PieChart>
-                            </ResponsiveContainer>
+                            <RequestStatsCard />
                         </ChartContainer>
                     </Section>
-
                     <GenerateButton  onClick={handleGenerateReport}>Gerar Relatório</GenerateButton>
                 </PageWrapper>
             </div>
