@@ -1,67 +1,25 @@
 import React from 'react';
-import styled from 'styled-components';
 import { Clock } from 'lucide-react';
+import axios from "axios";
+import "./Dash.scss"
+
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend
 } from 'recharts';
-import "./Dash.scss"
-import axios from "axios";
 
-const ActivityWrapper = styled.div`
-  padding: 24px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-  max-width: 800px;
-  margin: 0 auto;
-`;
+import {
+  ActivityWrapper,
+  Title,
+  ActivityItem,
+  IconWrapper,
+  ActivityContent,
+  ActivityType,
+  ActivityTime,
+  ActivityDescription,
+  ChartSection
+} from "./DasboardStyledComponents"
 
-const Title = styled.h2`
-  font-size: 22px;
-  color: #2c3e50;
-  margin-bottom: 20px;
-`;
-
-const ActivityItem = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 16px;
-  border-left: 4px solid ${props => props.color || "#f39300"};
-  border-radius: 8px;
-  background: #f9f9f9;
-  margin-bottom: 12px;
-`;
-
-const IconWrapper = styled.div`
-  color: ${props => props.color || "#f39300"};
-  margin-top: 4px;
-`;
-
-const ActivityContent = styled.div`
-  flex: 1;
-`;
-
-const ActivityType = styled.span`
-  font-weight: 600;
-  color: #34495e;
-`;
-
-const ActivityTime = styled.time`
-  font-size: 14px;
-  color: #999;
-`;
-
-const ActivityDescription = styled.p`
-  margin: 4px 0 0;
-  font-size: 15px;
-  color: #666;
-`;
-
-const ChartSection = styled.div`
-  margin-top: 40px;
-`;
 
 const activityData = [
   {
@@ -104,7 +62,6 @@ const barData = [
   { tipo: 'Requisições', total: 6 },
   { tipo: 'Chaves', total: 1 },
 ];
-
 const pieData = [
   { name: 'Risco Baixo', value: 5 },
   { name: 'Risco Moderado', value: 3 },

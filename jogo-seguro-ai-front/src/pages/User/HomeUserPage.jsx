@@ -1,8 +1,6 @@
 import React from "react";
 import "./User.scss";
 
-
-
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
 import UserDashboardChart from "../../components/Dashboards/UserDashboardChart";
 import UserDashboard from "../../components/Dashboards/UserDashboard";

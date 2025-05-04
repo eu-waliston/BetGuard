@@ -19,7 +19,8 @@ const questionnaireRoute = require("./routes/questionnaireRoutes");
 const { generalLimiter } = require("./middlewares/rateLimiterMiddleware");
 const integratedBetRoutes = require('./routes/integratedBetRoutes');
 const recoverRoutes = require("./routes/recoverRoutes");
-const alertRoutes = require('./routes/alertRoutes');
+const alertsRoutes = require('./routes/alertRoutes');
+const requestRoutes = require("./routes/requestsRoutes")
 
 const app = express();
 
@@ -48,7 +49,8 @@ app.use("/", questionnaireRoute);
 app.use("/", integratedBetRoutes);
 app.use("/", recoverRoutes);
 app.use("/", betsRoutes);
-app.use('/', alertRoutes);
+app.use('/api', alertsRoutes);
+app.use('/', requestRoutes);
 
 
 // Documentação

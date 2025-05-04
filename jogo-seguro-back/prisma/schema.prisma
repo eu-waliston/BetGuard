@@ -60,7 +60,8 @@ model User {
   email    String @default("")
   role     Role   @default(user) // valor padrão: "user"
 
-  apiKeys ApiKey[] // <- Relação com ApiKey
+  apiKeys    ApiKey[] // <- Relação com ApiKey
+  RequestLog RequestLog[]
 }
 
 model ApiKey {
@@ -87,4 +88,13 @@ model Relatorio {
 
   @@index([userId])
   @@map("relatorios")
+}
+
+model RequestLog {
+  id        Int      @id @default(autoincrement())
+  method    String
+  endpoint  String
+  timestamp DateTime @default(now())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
 }

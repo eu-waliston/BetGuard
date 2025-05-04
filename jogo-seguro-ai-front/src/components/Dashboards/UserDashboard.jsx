@@ -3,15 +3,9 @@ import "../../utilities/variables.scss"
 import styled from "styled-components";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-   PieChart, Pie, Cell
+  PieChart, Pie, Cell
 } from "recharts";
 import axios from "axios";
-
-const alertRiskData = [
-  { name: "Baixo", value: 3 },
-  { name: "Moderado", value: 2 },
-  { name: "Alto", value: 1 },
-];
 
 const COLORS = ["#2ecc71", "#f1c40f", "#e74c3c"];
 
@@ -45,7 +39,26 @@ export default function UserDashboard() {
 
   const [chartData, setChartData] = useState([]);
   const [userId, setUserId] = useState(null);
-  const [risk, setRisks] = useState([]);
+  const [risks, setRisks] = useState([]);
+  const [formattedData, setFormattedData] = useState([]);
+
+
+
+  useEffect(() => {
+    async function fetchKey() {
+      try {
+        const response = await axios.get(`${API_ROUTE}/api/get-all-deposits`);
+
+        setChartData(response.data);
+
+
+      } catch (error) {
+        console.error('Erro ao buscar chave:', error);
+      }
+    }
+
+    fetchKey();
+  }, []);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('userId'));
@@ -55,38 +68,41 @@ export default function UserDashboard() {
   }, []);
 
   useEffect(() => {
-    if (!userId) return;
-    async function fetchKey() {
-      try {
-        const response = await axios.get(`${API_ROUTE}/api/bets/${userId}`);
-        setRisks(response.data);
-        console.log(response.data);
-        
-      } catch (error) {
-        console.error('Erro ao buscar Apostas:', error);
-        setRisks(null);
-      } 
-    }
+    if (userId) {
+      async function fetchKey() {
+        try {
+          const response = await axios.get(`${API_ROUTE}/api/alerts/${userId}`);
+          setRisks(response.data);
 
-    fetchKey();
-  }, [userId]);
 
-  useEffect(() => {
-    async function fetchKey() {
-      try {
-        const response = await axios.get(`${API_ROUTE}/api/get-all-deposits`);
+          // Agrupamento por tipo de risco
+          const grouped = risks.reduce((acc, item) => {
+            const type = item.type?.toLowerCase();
+            if (!type) return acc;
 
-        setChartData(response.data);
-        console.log(chartData);
-        
-        
-      } catch (error) {
-        console.error('Erro ao buscar chave:', error);
+            if (acc[type]) {
+              acc[type].value += 1;
+            } else {
+              acc[type] = {
+                name: type,
+                value: 1,
+              };
+            }
+            return acc;
+          }, {});
+
+          const formatted = Object.values(grouped);
+          setFormattedData(formatted);
+
+        } catch (error) {
+          console.error('Erro ao buscar Apostas:', error);
+          setRisks([]);
+        }
       }
+      fetchKey();
     }
-
-    fetchKey();
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
 
 
   return (
@@ -111,7 +127,7 @@ export default function UserDashboard() {
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
-              data={risk}
+              data={formattedData}
               dataKey="value"
               nameKey="name"
               cx="50%"
@@ -119,8 +135,8 @@ export default function UserDashboard() {
               outerRadius={100}
               label
             >
-              {risk.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index]} />
+              {formattedData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
             <Tooltip />
