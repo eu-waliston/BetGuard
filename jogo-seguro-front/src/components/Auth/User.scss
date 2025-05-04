@@ -1,4 +1,5 @@
-@import "../../utilities/variables.scss";
+@use "../../utilities/variables.scss" as *;
+
 
 .form-container {
   width: 100%;

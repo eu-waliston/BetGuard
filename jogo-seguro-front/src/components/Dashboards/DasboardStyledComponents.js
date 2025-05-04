@@ -1,5 +1,30 @@
 import styled from 'styled-components';
 
+//HOME USER PAGE STYLED COMPONENTS
+
+export const DashboardContainer = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+`;
+
+export const ChartBox = styled.div`
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+`;
+
+export const TitleDash = styled.h3`
+  color: #f39300;
+  margin-bottom: 12px;
+  font-family: "Roboto";
+  font-weight: 300;
+`;
 
 //ACTIVITIES LIST STYLED COMPONENTS
 

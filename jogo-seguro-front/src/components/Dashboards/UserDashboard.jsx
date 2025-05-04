@@ -7,31 +7,15 @@ import {
 } from "recharts";
 import axios from "axios";
 
+import {
+  DashboardContainer,
+  ChartBox,
+  TitleDash
+} from "./DasboardStyledComponents";
+
 const COLORS = ["#2ecc71", "#f1c40f", "#e74c3c"];
 
-const DashboardContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 24px;
-`;
 
-const ChartBox = styled.div`
-  flex: 1;
-  min-width: 300px;
-  max-width: 600px;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-`;
-
-const Title = styled.h3`
-  color: #f39300;
-  margin-bottom: 12px;
-  font-family: "Roboto";
-  font-weight: 300;
-`;
 
 export default function UserDashboard() {
 
@@ -101,14 +85,14 @@ export default function UserDashboard() {
       }
       fetchKey();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
 
   return (
     <DashboardContainer>
       <ChartBox>
-        <Title className="item--graph">Depósitos vs Apostas</Title>
+        <TitleDash className="item--graph">Depósitos vs Apostas</TitleDash>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -123,7 +107,7 @@ export default function UserDashboard() {
       </ChartBox>
 
       <ChartBox>
-        <Title>Níveis de Risco / Alertas</Title>
+        <TitleDash>Níveis de Risco / Alertas</TitleDash>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
