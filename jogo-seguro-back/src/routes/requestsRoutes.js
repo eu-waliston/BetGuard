@@ -3,6 +3,7 @@ const router = express.Router();
 const fs = require('fs').promises;
 const path = require('path');
 const { PrismaClient } = require('@prisma/client');
+const fsSync = require('fs'); // Para usar existsSync
 
 const prisma = new PrismaClient();
 
@@ -71,35 +72,28 @@ router.get('/api/requests/:userId', async (req, res) => {
       },
     });
 
-
     if (!logs.length) {
-      const logFilePath = path.join(__dirname, '..', '..','./logs', './combined.log');
+      const logFilePath = path.join(__dirname, '..', '..', 'logs', 'combined.log');
       try {
         const rawData = await fs.readFile(logFilePath, 'utf8');
-        const fileLogs = rawData
+        const count = rawData
           .split('\n')
-          .filter(Boolean)
-          .map(line => {
-            try {
-              return JSON.parse(line);
-            } catch {
-              return null;
-            }
-          })
-          .filter(Boolean);
+          .filter(line => line.includes(`/api/`) && line.includes(`/${userId}`))
+          .length;
 
-        return res.json({ source: 'file', logs: fileLogs });
+        return res.json({ source: 'file', count });
       } catch (err) {
         return res.status(500).json({ error: 'Erro ao ler logs do arquivo.' });
       }
     }
 
-    res.status(200).json({ source: 'database', logs });
+    return res.json({ source: 'database', count: logs.length });
   } catch (error) {
     console.error('Erro ao buscar requisições do usuário:', error);
-    res.status(500).json({ error: 'Erro interno ao buscar requisições' });
+    return res.status(500).json({ error: 'Erro interno ao buscar requisições' });
   }
 });
+
 
 
 

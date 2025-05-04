@@ -6,8 +6,6 @@
   margin: $div-center;
   background-color: $text-color-1;
 
-  
-
   .welcome {
     height: 20vh;
     h1 {
@@ -16,9 +14,8 @@
       font-weight: 400;
       margin-left: 40px;
       position: relative;
-      top:75px;
+      top: 75px;
     }
-
   }
 
   .central-itens {
@@ -29,12 +26,9 @@
       font-weight: 400;
       color: $website-theme;
     }
-
-
   }
 
   .down-itens {
-
     h1 {
       font-family: $font-webiste;
       font-size: 1.4rem;
@@ -57,11 +51,9 @@
     margin-top: 20px;
     margin-left: 20px;
   }
-
- 
 }
 
-  //KEYS PAGE
+//KEYS PAGE
 .keys__user__component {
   width: $default-width;
   height: $default-height;
@@ -74,7 +66,7 @@
     font-weight: 400;
     margin-left: 40px;
     position: relative;
-    top:75px;
+    top: 75px;
   }
 
   .keys-style {
@@ -83,7 +75,7 @@
     margin-bottom: 30px;
   }
 
-  .status-account-style{
+  .status-account-style {
     font-weight: 300;
     margin-bottom: 30px;
 
@@ -93,10 +85,9 @@
     }
   }
 
-  .clip-key-number{
-  
-      font-weight: 300;
-   
+  .clip-key-number {
+    font-weight: 300;
+
     i {
       color: $website-theme;
     }
@@ -107,8 +98,6 @@
       border-radius: 3px;
     }
   }
-
-  
 }
 
 //ACTIVITIES PAGE
@@ -118,14 +107,13 @@
   margin: $div-center;
   background-color: $text-color-1;
 
-   h1 {
+  h1 {
     font-family: $font-webiste;
     font-size: 1.4rem;
     font-weight: 400;
     margin-left: 40px;
     position: relative;
-    top:75px;
+    top: 75px;
     color: $website-theme;
-
-   }
+  }
 }

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import "../../utilities/variables.scss"
-import styled from "styled-components";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell

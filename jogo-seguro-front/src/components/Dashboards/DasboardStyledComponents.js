@@ -39,8 +39,10 @@ export const ActivityWrapper = styled.div`
 
 export const Title = styled.h2`
   font-size: 22px;
-  color: #2c3e50;
+  color: #f39300;
   margin-bottom: 20px;
+  font-family: "Roboto";
+  font-weight: 300;
 `;
 
 export const ActivityItem = styled.div`

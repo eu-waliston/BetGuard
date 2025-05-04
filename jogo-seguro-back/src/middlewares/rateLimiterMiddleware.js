@@ -14,7 +14,7 @@ const loginLimiter = rateLimit({
 // Limite de requisições gerais para toda a API
 const generalLimiter = rateLimit({
     windowMs: 60 * 1000, // 1 minuto
-    max: 100, // Máximo de 100 requisições por minuto
+    max: 1000, // Máximo de 1000 requisições por minuto
     message: {
         message: 'Muitas requisições. Tente novamente mais tarde.'
     },
