@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: jogo-seguro-back
+        working-directory: bet-guard-back
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: jogo-seguro-back/package-lock.json
+          cache-dependency-path: bet-guard-back/package-lock.json
       - run: npm ci
       - run: npx prisma generate
       - run: npm test -- --runInBand
@@ -28,14 +28,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: jogo-seguro-front
+        working-directory: bet-guard-front
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: jogo-seguro-front/package-lock.json
+          cache-dependency-path: bet-guard-front/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run build
