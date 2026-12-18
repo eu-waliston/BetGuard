@@ -49,6 +49,7 @@ const UserManagementAdminPage = () => {
             setEditingUser(null);
         } catch (err) {
             console.error("Erro ao salvar usuário:", err);
+            alert(err.response?.data?.error || "Não foi possível salvar o usuário.");
         }
     };
 
@@ -65,6 +66,7 @@ const UserManagementAdminPage = () => {
                 setUserToDelete(null);
             } catch (err) {
                 console.error("Erro ao deletar usuário:", err);
+                alert(err.response?.data?.error || "Não foi possível excluir o usuário.");
             }
         }
     };
@@ -75,7 +77,10 @@ const UserManagementAdminPage = () => {
             <div className={"user_management__admin__component"} id="home__user">
                 <Container>
                     <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300' }}>Gestão de Usuários</strong></Title>
-                    <h3 style={{ color: '#f39300', marginBottom: 16 }}>Usuários Cadastrados</h3>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                        <h3 style={{ color: "#f39300", margin: 0 }}>Usuários Cadastrados</h3>
+                        <button type="button" onClick={() => { setEditingUser(null); setShowModal(true); }}>Adicionar usuário</button>
+                    </div>
 
                     <Table>
                         <Thead>

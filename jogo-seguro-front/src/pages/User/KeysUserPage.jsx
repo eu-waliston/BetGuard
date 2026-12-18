@@ -1,7 +1,8 @@
 import "./User.scss";
 import React, { useEffect, useState } from 'react';
 import { Clipboard } from 'lucide-react';
-import axios from 'axios';
+import axios from "axios";
+import { API_URL } from "../../config/api";
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
 import {
   PageWrapper,

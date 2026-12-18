@@ -91,7 +91,7 @@ router.delete("/api/users/:id", authenticateToken, requireAdmin, async (req, res
       prisma.relatorio.count({ where: { userId: String(id) } }),
     ]);
     if (keys + logs + deposits + bets + alerts + questionnaires + reports > 0) {
-      return res.status(409).json({ error: "Este usuário possui histórico associado. Desative a conta em vez de excluir os registros." });
+      return res.status(409).json({ error: "Este usuário possui histórico associado e não pode ser excluído para preservar a integridade dos dados." });
     }
 
     await prisma.user.delete({ where: { id } });
