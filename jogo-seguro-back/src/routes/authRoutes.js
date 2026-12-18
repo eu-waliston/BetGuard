@@ -1,156 +1,59 @@
 const express = require("express");
-const { generateToken, hashPassword, comparePassword } = require("../services/authService");
-const router = express.Router();
-
-const bcrypt = require('bcrypt');
+const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const { getUserByUsername } = require('../models/userModel.js');
-const { authenticateToken } = require('../middlewares/authMiddleware.js');
-const { loginLimiter } = require('../middlewares/rateLimiterMiddleware.js');
-const { createUser } = require("../models/userModel");
+const router = express.Router();
+const { createUser, getUserByUsername } = require("../models/userModel");
+const { authenticateToken } = require("../middlewares/authMiddleware");
+const { loginLimiter } = require("../middlewares/rateLimiterMiddleware");
 const { secret, expiresIn } = require("../config/jwtConfig");
 
-/**
- * @swagger
- * tags:
- *   name: Auth
- *   description: Rotas de autenticação e perfil de usuário
- */
+router.post("/api/register", async (req, res) => {
+  const { username, password, email } = req.body;
+  const validEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  if (typeof username !== "string" || !username.trim() || typeof password !== "string" || password.length < 8 || !validEmail) {
+    return res.status(400).json({ message: "Informe usuário, e-mail válido e senha com ao menos 8 caracteres." });
+  }
 
-/**
- * @swagger
- * /api/register:
- *   post:
- *     summary: Registra um novo usuário
- *     tags: [Auth]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               username:
- *                 type: string
- *                 description: Nome de usuário para registro
- *                 example: usuario123
- *               password:
- *                 type: string
- *                 description: Senha do usuário
- *                 example: senhaSegura
- *               email:
- *                 type: string
- *                 description: Senha do usuário
- *                 example: email.teste@gmail.com
- *     responses:
- *       201:
- *         description: Usuário registrado com sucesso
- *       400:
- *         description: Username e senha são obrigatórios
- *       500:
- *         description: Erro ao registrar o usuário
- */
-router.post('/api/register', async (req, res) => {
-    const { username, password, email } = req.body;
-
-    if (!username || !password || !email) {
-        return res.status(400).json({ message: 'Username,senha  e email são obrigatórios' });
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await createUser(username, hashedPassword, email);
+    return res.status(201).json(user);
+  } catch (error) {
+    if (error.code === "USER_EXISTS" || error.code === "P2002") {
+      return res.status(409).json({ message: "Usuário ou e-mail já cadastrado." });
     }
-
-    try {
-        const hashedPassword = await bcrypt.hash(password, 10); // Usando um salt de 10
-        const novoUsuario = await createUser(username, hashedPassword, email);
-        res.status(201).json(novoUsuario);
-    } catch (err) {
-        res.status(500).json({ message: 'Erro ao registrar o usuário', error: err.message });
-    }
+    console.error("Erro ao registrar usuário:", error);
+    return res.status(500).json({ message: "Erro interno ao registrar usuário." });
+  }
 });
 
-/**
- * @swagger
- * /api/login:
- *   post:
- *     summary: Realiza o login de um usuário
- *     tags: [Auth]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               username:
- *                 type: string
- *                 description: Nome de usuário para login
- *                 example: usuario123
- *               password:
- *                 type: string
- *                 description: Senha do usuário
- *                 example: senhaSegura
- *     responses:
- *       200:
- *         description: Login bem-sucedido
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: Login bem-sucedido
- *                 token:
- *                   type: string
- *                   description: Token JWT gerado
- *                   example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
- *       401:
- *         description: Senha incorreta
- *       404:
- *         description: Usuário não encontrado
- *       500:
- *         description: Erro no login
- */
-router.post('/api/login', loginLimiter, async (req, res) => {
-    const { username, password } = req.body;
+router.post("/api/login", loginLimiter, async (req, res) => {
+  const { username, password } = req.body;
+  if (typeof username !== "string" || typeof password !== "string") {
+    return res.status(400).json({ message: "Informe usuário e senha." });
+  }
 
-    try {
-        const user = await getUserByUsername(username);
-        if (!user) return res.status(404).json({ message: 'Usuário não encontrado' });
+  try {
+    const user = await getUserByUsername(username);
+    const passwordIsValid = user && await bcrypt.compare(password, user.password);
+    if (!passwordIsValid) return res.status(401).json({ message: "Usuário ou senha inválidos." });
 
-        const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) return res.status(401).json({ message: 'Senha incorreta' });
-
-        const token = jwt.sign({ userId: user.id, role: user.role }, secret, { expiresIn });
-        res.json({ message: 'Login bem-sucedido', token, role: user.role, userId: user.id, username: user.username });
-
-    } catch (err) {
-        res.status(500).json({ message: 'Erro no login', error: err.message });
-    }
+    const token = jwt.sign({ userId: user.id, role: user.role }, secret, { expiresIn });
+    return res.json({
+      message: "Login bem-sucedido",
+      token,
+      role: user.role,
+      userId: user.id,
+      username: user.username,
+    });
+  } catch (error) {
+    console.error("Erro no login:", error);
+    return res.status(500).json({ message: "Erro interno ao realizar login." });
+  }
 });
 
-/**
- * @swagger
- * /api/profile:
- *   get:
- *     summary: Retorna o perfil do usuário autenticado
- *     tags: [Auth]
- *     security:
- *       - bearerAuth: []
- *     responses:
- *       200:
- *         description: Perfil do usuário autenticado
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: Bem-vindo ao perfil, usuário 1
- *       401:
- *         description: Token inválido ou não fornecido
- */
-router.get('/api/profile', authenticateToken, async (req, res) => {
-    res.json({ message: `Bem-vindo ao perfil, usuário ${req.user.userId}` });
+router.get("/api/profile", authenticateToken, async (req, res) => {
+  return res.json({ message: "Bem-vindo ao perfil, usuário " + req.user.userId });
 });
 
 module.exports = router;

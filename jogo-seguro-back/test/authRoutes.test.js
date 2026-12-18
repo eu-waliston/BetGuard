@@ -63,12 +63,12 @@ describe("Rotas de autenticação", () => {
     expect(response.status).toBe(401);
   });
 
-  test("retorna 404 quando o usuário não existe", async () => {
+  test("retorna erro genérico quando o usuário não existe", async () => {
     userModel.getUserByUsername.mockResolvedValueOnce(null);
     const response = await request(app).post("/api/login").send({
       username: "missing",
       password: "password123",
     });
-    expect(response.status).toBe(404);
+    expect(response.status).toBe(401);
   });
 });
