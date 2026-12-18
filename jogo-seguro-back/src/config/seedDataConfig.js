@@ -1,7 +1,5 @@
-const { PrismaClient } = require('@prisma/client');
+const prisma = require('../services/prismaService');
 const { v4: uuidv4 } = require('uuid');
-
-const prisma = new PrismaClient();
 
 const userIds = ['user123', 'user456', 'user789'];
 
