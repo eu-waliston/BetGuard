@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Trash2, RefreshCw } from 'lucide-react';
 
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 
 import { format } from 'date-fns'; // para formatar datas
@@ -30,16 +31,12 @@ import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 const KeyManagementAdminPage = () => {
 
 
-    const API_ROUTE = "http://localhost:1330"
 
     const [keys, setKeys] = useState([]);
     const [showDelete, setShowDelete] = useState(false);
     const [showEdit, setShowEdit] = useState(false);
     const [showEditKey, setShowEditKey] = useState(false);
 
-    const [role, setRole] = useState("cliente");
-    const [days, setDays] = useState(30);
-    const [status, setStatus] = useState(true);
     const [isCreating, setIsCreating] = useState(false);
 
     const [selectedRole, setSelectedRole] = useState('cliente');
@@ -49,7 +46,7 @@ const KeyManagementAdminPage = () => {
     useEffect(() => {
         async function fetchKeys() {
             try {
-                const response = await axios.get(`${API_ROUTE}/api/keys`);
+                const response = await axios.get(`${API_URL}/api/keys`);
                 const transformed = response.data.map(item => ({
                     id: item.id,
                     key: item.key,
@@ -73,15 +70,15 @@ const KeyManagementAdminPage = () => {
         setIsCreating(true);
 
         try {
-            await axios.post(`${API_ROUTE}/api/keygen`, {
+            await axios.post(`${API_URL}/api/keygen`, {
                 role: selectedRole,  // Ex: 'cliente'
                 days: parseInt(expireDays, 10), // Ex: 30
-                userId: 1 // Ou algum valor fixo por enquanto, se você não estiver usando um usuário real
+                userId: Number(localStorage.getItem("userId"))
             });
 
             async function fetchKeys() {
                 try {
-                    const response = await axios.get(`${API_ROUTE}/api/keys`);
+                    const response = await axios.get(`${API_URL}/api/keys`);
                     const transformed = response.data.map(item => ({
                         id: item.id,
                         key: item.key,
@@ -142,22 +139,10 @@ const KeyManagementAdminPage = () => {
                                             placeholder="Dias de expiração"
                                             type="number"
                                             value={expireDays}
-                                            onChange={(e) => setDays(e.target.value)}
+                                            onChange={(e) => setExpireDays(e.target.value)}
                                             style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}
                                             min={1}
                                         />
-                                    </label>
-
-                                    <label>
-                                        Status:
-                                        <select
-                                            value={status}
-                                            onChange={(e) => setExpireDays(e.target.value)}
-                                            style={{ marginTop: 8, marginBottom: 20, padding: 8, width: '100%' }}
-                                        >
-                                            <option value="true">Ativa ✅</option>
-                                            <option value="false">Inativa ❌</option>
-                                        </select>
                                     </label>
 
                                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
