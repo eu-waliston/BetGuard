@@ -28,11 +28,22 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cors({ origin(origin, callback) {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-  return callback(new Error("Origem não permitida pelo CORS"));
+  const error = new Error("Origem não permitida pelo CORS");
+  error.status = 403;
+  return callback(error);
 } }));
 app.use(helmet());
 app.use(generalLimiter);
 app.get("/health", (_req, res) => res.status(200).json({ status: "ok", service: "jogo-seguro-api" }));
+app.get("/ready", async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    return res.status(200).json({ status: "ready", database: "connected" });
+  } catch (error) {
+    logger.error(`Verificação de banco falhou: ${error.message}`);
+    return res.status(503).json({ status: "not_ready", database: "unavailable" });
+  }
+});
 app.use("/", apiKeyRoutes);
 app.use("/", authRoutes);
 app.use("/", riskAssessmentRoutes);
