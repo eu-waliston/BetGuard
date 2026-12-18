@@ -9,7 +9,7 @@ const prisma = require("../services/prismaService");
 async function createApiKey(req, res) {
     const { days } = req.body;
     const userId = req.user.role === 'admin' ? Number(req.body.userId) : Number(req.user.userId);
-    const role = req.user.role === 'admin' ? req.body.role : 'user';
+    const role = req.user.role === 'admin' ? req.body.role : 'cliente';
 
     if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(400).json({ error: "Parâmetro 'userId' é obrigatório." });
