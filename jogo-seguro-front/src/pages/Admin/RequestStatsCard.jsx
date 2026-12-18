@@ -16,7 +16,6 @@ const methodColors = {
     PUT: "#ffc658",
     DELETE: "#ff7f7f",
     OUTROS: "#d0ed57",
-    Requisições: "#999999"
 };
 
 // Contagem por método
@@ -38,12 +37,7 @@ const countRequestMethods = (logs) => {
         }
     });
 
-    const total = logs.length;
-
-    const data = Object.entries(counts).map(([name, value]) => ({ name, value }));
-    data.push({ name: "Requisições", value: total });
-
-    return data;
+    return Object.entries(counts).filter(([, value]) => value > 0).map(([name, value]) => ({ name, value }));
 };
 
 const RequestStatsCard = () => {
