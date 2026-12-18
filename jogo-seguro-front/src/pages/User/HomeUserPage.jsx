@@ -7,7 +7,7 @@ import UserDashboard from "../../components/Dashboards/UserDashboard";
 import { API_URL } from "../../config/api";
 
 const HomeUserPage = () => {
-    const username = "Oliver";
+    const username = localStorage.getItem("username") || "Usuário";
 
     return (
         <>

@@ -1,6 +1,7 @@
 // src/components/UserDashboardChart.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import styled from "styled-components";
 
@@ -20,7 +21,7 @@ export default function UserDashboardChart() {
   useEffect(() => {
     async function fetchKey() {
       try {
-        const response = await axios.get(`http://localhost:1330/api/get-all-deposits`);
+        const response = await axios.get(`${API_URL}/api/get-all-deposits`);
 
         setDepositos(response.data);
 

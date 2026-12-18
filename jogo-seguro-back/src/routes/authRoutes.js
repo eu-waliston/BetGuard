@@ -120,7 +120,7 @@ router.post('/api/login', loginLimiter, async (req, res) => {
         if (!isPasswordValid) return res.status(401).json({ message: 'Senha incorreta' });
 
         const token = jwt.sign({ userId: user.id, role: user.role }, secret, { expiresIn });
-        res.json({ message: 'Login bem-sucedido', token, role: user.role, userId: user.id });
+        res.json({ message: 'Login bem-sucedido', token, role: user.role, userId: user.id, username: user.username });
 
     } catch (err) {
         res.status(500).json({ message: 'Erro no login', error: err.message });

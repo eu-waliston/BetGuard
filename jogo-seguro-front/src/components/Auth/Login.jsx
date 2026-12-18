@@ -33,6 +33,7 @@ const Login = () => {
       // ✅ Salvar dados no localStorage ou sessionStorage
       localStorage.setItem("token", result.token);
       localStorage.setItem("userId", result.userId);
+      if (result.username) localStorage.setItem("username", result.username);
       localStorage.setItem("role", result.role);
 
       // ✅ Redirecionamento por role
