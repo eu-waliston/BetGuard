@@ -1,5 +1,4 @@
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
 
 exports.getAlertsByUserId = async (req, res) => {
   const userId = req.params.userId;

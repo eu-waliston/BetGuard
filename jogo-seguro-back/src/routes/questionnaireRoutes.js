@@ -2,6 +2,7 @@ const express = require('express');
 const { submitQuestionnaire, getQuestions, listQuestionnairesByUser } = require('../controller/questionnaireController');
 
 const router = express.Router();
+const { authenticateToken, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
 
  /**
@@ -35,7 +36,7 @@ const router = express.Router();
  *       500:
  *         description: Erro interno
  */
-router.post('/api/questionnaire/sand-submit/', submitQuestionnaire);
+router.post('/api/questionnaire/sand-submit/', authenticateToken, submitQuestionnaire);
 
 // 🚀 Nova rota para buscar perguntas
 router.get('/api/questionnaire/questions', getQuestions);
@@ -61,6 +62,6 @@ router.get('/api/questionnaire/questions', getQuestions);
  *       500:
  *         description: Erro interno
  */
-router.get('/api/questionnaire/:userId', listQuestionnairesByUser);
+router.get('/api/questionnaire/:userId', authenticateToken, authorizeSelfOrAdmin, listQuestionnairesByUser);
 
 module.exports = router;

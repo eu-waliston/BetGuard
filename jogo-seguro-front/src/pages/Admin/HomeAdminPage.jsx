@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import "./Admin.scss";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Key, User, Bell, BarChart } from 'lucide-react';
 
 import axios from "axios";
@@ -31,16 +30,6 @@ const HomeAdminPage = () => {
     totalAlertas: 0,
     totalRequisicoes: 0,
   });
-
-  const data = [
-    { dia: '01', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '02', chaves: dashboardInfo.totalChaves, usuarios:dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '03', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '04', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '05', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '06', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-    { dia: '07', chaves: dashboardInfo.totalChaves, usuarios: dashboardInfo.totalUsuarios, alertas: dashboardInfo.totalAlertas },
-  ];
 
   // user
   useEffect(() => {
@@ -118,18 +107,7 @@ const HomeAdminPage = () => {
 
           <h2 style={{ color: "#f39300", margin: "40px 0 20px", fontFamily: "Roboto", fontWeight: "400" }}>Atividades Recentes</h2>
           <ChartBox>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={data}>
-                <CartesianGrid stroke="#eee" strokeDasharray="3 3" />
-                <XAxis dataKey="dia" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="chaves" name="Novas chaves criadas" stroke="#007bff" />
-                <Line type="monotone" dataKey="usuarios" name="Novos usuários cadastrados" stroke="#e74c3c" />
-                <Line type="monotone" dataKey="alertas" name="Alertas gerados" stroke="#f39300" />
-              </LineChart>
-            </ResponsiveContainer>
+            <p>O histórico diário ainda não é armazenado pela API. Os indicadores acima mostram os totais atuais, sem simular uma série histórica.</p>
           </ChartBox>
         </Container>
       </div>

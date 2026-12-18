@@ -2,8 +2,10 @@ const express = require("express");
 const router = express.Router();
 const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyController");
 
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
+const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
+const nodemailer = require("nodemailer");
+const { requestKeyLimiter } = require('../middlewares/rateLimiterMiddleware');
 
 
 /**
@@ -62,7 +64,7 @@ const prisma = new PrismaClient();
  *       500:
  *         description: Erro interno ao gerar a chave
  */
-router.post("/api/keygen", createApiKey);
+router.post("/api/keygen", authenticateToken, createApiKey);
 
 /**
  * @swagger
@@ -107,7 +109,7 @@ router.post("/api/keygen", createApiKey);
  *       500:
  *         description: Erro interno no servidor.
  */
-router.get("/api/keygen/:id", getApiKeyByUserId)
+router.get("/api/keygen/:id", authenticateToken, authorizeSelfOrAdmin, getApiKeyByUserId)
 
 /**
  * @swagger
@@ -145,7 +147,7 @@ router.get("/api/keygen/:id", getApiKeyByUserId)
  *       500:
  *         description: Erro interno ao buscar as chaves
  */
-router.get('/api/keys', async (req, res) => {
+router.get('/api/keys', authenticateToken, requireAdmin, async (req, res) => {
     try {
         const keys = await prisma.apiKey.findMany({
             select: {
@@ -163,6 +165,51 @@ router.get('/api/keys', async (req, res) => {
     } catch (error) {
         console.error('Erro ao buscar chaves:', error);
         res.status(500).json({ error: 'Erro interno ao buscar chaves' });
+    }
+});
+
+router.post("/api/request-key", authenticateToken, requestKeyLimiter, async (req, res) => {
+    const adminEmail = process.env.ADMIN_DEST_EMAIL || process.env.ADMIN_EMAIL;
+    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASS || !adminEmail) {
+        return res.status(503).json({ error: "Solicitação por e-mail indisponível: configure ADMIN_EMAIL, ADMIN_PASS e ADMIN_DEST_EMAIL." });
+    }
+    try {
+        const user = await prisma.user.findUnique({
+            where: { id: Number(req.user.userId) },
+            select: { id: true, username: true, email: true },
+        });
+        if (!user) return res.status(404).json({ error: "Usuário não encontrado." });
+        const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: { user: process.env.ADMIN_EMAIL, pass: process.env.ADMIN_PASS },
+        });
+        await transporter.sendMail({
+            from: process.env.ADMIN_EMAIL,
+            to: adminEmail,
+            subject: "Solicitação de API Key - Jogo Seguro AI",
+            text: "O usuário " + user.username + " (ID " + user.id + ", " + user.email + ") solicitou uma nova API Key.",
+        });
+        return res.status(202).json({ message: "Solicitação enviada ao administrador." });
+    } catch (error) {
+        console.error("Erro ao enviar solicitação de API Key:", error);
+        return res.status(502).json({ error: "Não foi possível enviar a solicitação por e-mail." });
+    }
+});
+
+router.patch("/api/keys/:id/status", authenticateToken, requireAdmin, async (req, res) => {
+    const { isActive } = req.body;
+    if (typeof isActive !== "boolean") return res.status(400).json({ error: "Informe isActive como booleano." });
+    try {
+        const updated = await prisma.apiKey.update({
+            where: { id: req.params.id },
+            data: { isActive },
+            select: { id: true, isActive: true, userId: true },
+        });
+        return res.status(200).json(updated);
+    } catch (error) {
+        if (error.code === "P2025") return res.status(404).json({ error: "API Key não encontrada." });
+        console.error("Erro ao atualizar API Key:", error);
+        return res.status(500).json({ error: "Erro interno ao atualizar API Key." });
     }
 });
 

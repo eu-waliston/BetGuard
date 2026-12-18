@@ -1,9 +1,10 @@
 /* eslint-disable no-unused-vars */
 import "./Admin.scss";
 import React, { useState, useEffect } from 'react';
-import { Trash2, RefreshCw } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 
 import { format } from 'date-fns'; // para formatar datas
@@ -30,16 +31,12 @@ import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 const KeyManagementAdminPage = () => {
 
 
-    const API_ROUTE = "http://localhost:1330"
 
     const [keys, setKeys] = useState([]);
     const [showDelete, setShowDelete] = useState(false);
     const [showEdit, setShowEdit] = useState(false);
-    const [showEditKey, setShowEditKey] = useState(false);
+    const [selectedKey, setSelectedKey] = useState(null);
 
-    const [role, setRole] = useState("cliente");
-    const [days, setDays] = useState(30);
-    const [status, setStatus] = useState(true);
     const [isCreating, setIsCreating] = useState(false);
 
     const [selectedRole, setSelectedRole] = useState('cliente');
@@ -49,7 +46,7 @@ const KeyManagementAdminPage = () => {
     useEffect(() => {
         async function fetchKeys() {
             try {
-                const response = await axios.get(`${API_ROUTE}/api/keys`);
+                const response = await axios.get(`${API_URL}/api/keys`);
                 const transformed = response.data.map(item => ({
                     id: item.id,
                     key: item.key,
@@ -73,15 +70,15 @@ const KeyManagementAdminPage = () => {
         setIsCreating(true);
 
         try {
-            await axios.post(`${API_ROUTE}/api/keygen`, {
+            await axios.post(`${API_URL}/api/keygen`, {
                 role: selectedRole,  // Ex: 'cliente'
                 days: parseInt(expireDays, 10), // Ex: 30
-                userId: 1 // Ou algum valor fixo por enquanto, se você não estiver usando um usuário real
+                userId: Number(localStorage.getItem("userId"))
             });
 
             async function fetchKeys() {
                 try {
-                    const response = await axios.get(`${API_ROUTE}/api/keys`);
+                    const response = await axios.get(`${API_URL}/api/keys`);
                     const transformed = response.data.map(item => ({
                         id: item.id,
                         key: item.key,
@@ -142,22 +139,10 @@ const KeyManagementAdminPage = () => {
                                             placeholder="Dias de expiração"
                                             type="number"
                                             value={expireDays}
-                                            onChange={(e) => setDays(e.target.value)}
+                                            onChange={(e) => setExpireDays(e.target.value)}
                                             style={{ marginTop: 8, marginBottom: 12, padding: 8, width: '100%' }}
                                             min={1}
                                         />
-                                    </label>
-
-                                    <label>
-                                        Status:
-                                        <select
-                                            value={status}
-                                            onChange={(e) => setExpireDays(e.target.value)}
-                                            style={{ marginTop: 8, marginBottom: 20, padding: 8, width: '100%' }}
-                                        >
-                                            <option value="true">Ativa ✅</option>
-                                            <option value="false">Inativa ❌</option>
-                                        </select>
                                     </label>
 
                                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -189,8 +174,7 @@ const KeyManagementAdminPage = () => {
                                     <TD>{item.status}</TD>
                                     <TD>{item.expires}</TD>
                                     <TD>
-                                        <ActionBtn onClick={() => setShowEdit(true)} title="Editar"><RefreshCw size={18} /></ActionBtn>
-                                        <ActionBtn onClick={() => setShowDelete(true)} title="Deletar"><Trash2 size={18} /></ActionBtn>
+                                        <ActionBtn onClick={() => { setSelectedKey(item); setShowDelete(true); }} title="Desativar" disabled={!item.status.startsWith("Ativa")}><Trash2 size={18} /></ActionBtn>
                                     </TD>
                                 </tr>
                             ))}
@@ -200,25 +184,32 @@ const KeyManagementAdminPage = () => {
                     {/* Modal Deletar */}
                     <ModalOverlay show={showDelete}>
                         <Modal>
-                            <h3>Deseja deletar esta chave?</h3>
-                            <p>Esta ação não poderá ser desfeita.</p>
+                            <h3>Desativar esta chave?</h3>
+                            <p>A chave deixará de ser considerada ativa.</p>
                             <div style={{ marginTop: 20 }}>
-                                <Button onClick={() => setShowDelete(false)}>Cancelar</Button>
-                                <Button style={{ marginLeft: 10, background: "#e74c3c" }}>Deletar</Button>
+                                <Button onClick={() => { setShowDelete(false); setSelectedKey(null); }}>Cancelar</Button>
+                                <Button onClick={async () => {
+                                    try {
+                                        await axios.patch(API_URL + "/api/keys/" + selectedKey.id + "/status", { isActive: false });
+                                        const response = await axios.get(API_URL + "/api/keys");
+                                        setKeys(response.data.map(item => ({
+                                            id: item.id,
+                                            key: item.key,
+                                            role: item.role,
+                                            status: item.isActive ? "Ativa" : "Inativa",
+                                            expires: format(new Date(item.expiresAt), "dd/MM/yyyy", { locale: ptBR }),
+                                        })));
+                                        setShowDelete(false);
+                                        setSelectedKey(null);
+                                    } catch (error) {
+                                        alert(error.response?.data?.error || "Não foi possível desativar a chave.");
+                                    }
+                                }} style={{ marginLeft: 10, background: "#e74c3c" }}>Desativar</Button>
                             </div>
                         </Modal>
                     </ModalOverlay>
 
-                    {/* Modal Editar */}
-                    <ModalOverlay show={showEditKey}>
-                        <Modal>
-                            <h3>Nova Chave ou Edição</h3>
-                            <p>(Ações de criar ou editar chave aqui)</p>
-                            <div style={{ marginTop: 20 }}>
-                                <Button onClick={() => setShowEditKey(false)}>Fechar</Button>
-                            </div>
-                        </Modal>
-                    </ModalOverlay>
+
                 </KeyContainer>
             </div>
         </>

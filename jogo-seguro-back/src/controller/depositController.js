@@ -1,5 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 
 // Função para criar um depósito
 async function createDeposit(userId, value) {
@@ -7,7 +6,7 @@ async function createDeposit(userId, value) {
         const deposit = await prisma.deposito.create({
             data: {
                 userId,
-                value,
+                value: Number(value),
                 timestamp: new Date(),
             },
         });
@@ -17,6 +16,10 @@ async function createDeposit(userId, value) {
         console.error("Erro ao criar depósito:", error);
         throw error;
     }
+}
+
+async function getDepositsByUser(userId) {
+    return prisma.deposito.findMany({ where: { userId: String(userId) }, orderBy: { timestamp: 'desc' } });
 }
 
 // Função para obter todos os depósitos
@@ -36,4 +39,5 @@ async function getAllDeposits() {
 module.exports = {
     createDeposit,
     getAllDeposits,
+    getDepositsByUser,
 };

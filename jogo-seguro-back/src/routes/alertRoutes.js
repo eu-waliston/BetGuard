@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const alertController = require('../controller/alertController');
+const { authenticateToken, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
 /**
  * @swagger
@@ -42,6 +43,6 @@ const alertController = require('../controller/alertController');
  *       500:
  *         description: Erro interno no servidor
  */
-router.get('/alerts/:userId', alertController.getAlertsByUserId);
+router.get('/alerts/:userId', authenticateToken, authorizeSelfOrAdmin, alertController.getAlertsByUserId);
 
 module.exports = router;

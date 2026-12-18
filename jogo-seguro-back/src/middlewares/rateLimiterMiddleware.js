@@ -12,6 +12,12 @@ const loginLimiter = rateLimit({
 });
 
 // Limite de requisições gerais para toda a API
+const requestKeyLimiter = rateLimit({
+    windowMs: 24 * 60 * 60 * 1000,
+    max: 3,
+    message: "Limite diário de solicitações de API Key atingido.",
+});
+
 const generalLimiter = rateLimit({
     windowMs: 60 * 1000, // 1 minuto
     max: 1000, // Máximo de 1000 requisições por minuto
@@ -24,5 +30,6 @@ const generalLimiter = rateLimit({
 
 module.exports = {
     loginLimiter,
-    generalLimiter
+    generalLimiter,
+    requestKeyLimiter,
 }

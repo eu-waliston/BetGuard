@@ -1,10 +1,8 @@
-const { PrismaClient } = require('@prisma/client');
-
 const sessionService = require('../services/sessionService');
 
 
 async function startSession(req, res) {
-  const { userId } = req.body;
+  const userId = String(req.user.userId);
 
   try {
     await sessionService.startSession(userId);  

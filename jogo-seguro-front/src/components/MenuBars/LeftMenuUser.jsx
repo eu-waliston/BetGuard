@@ -55,7 +55,7 @@ const LeftMenu = () => {
                     </div>
                 </Link>
 
-                <Link id="Link" to="/">
+                <Link id="Link" to="/" onClick={() => { localStorage.removeItem("token"); localStorage.removeItem("userId"); localStorage.removeItem("username"); localStorage.removeItem("role"); }}>
                     <div className="leftmenu--iten" id="out--icon">
                         <i className="fa-solid fa-arrow-right-from-bracket"></i>
                         <h1 className={nav ? "leftmenu--iten-h1" : "h1-effect"}>Sair</h1>

@@ -1,7 +1,6 @@
 // src/controller/riskReportController.js
 
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 
 async function generateRiskReport(req, res) {
   const { userId } = req.params;

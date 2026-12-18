@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from "react";
 import "./Admin.scss";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend} from 'recharts';
 import RequestStatsCard from "./RequestStatsCard";
 
 import axios from 'axios';
@@ -16,16 +15,6 @@ import {
     GenerateButton
 } from "./ActivitiesStyledComponets.js"
 
-const COLORS = ["#3366cc", "#e74c3c", "#f1c40f", "#27ae60", "#8e44ad"];
-
-const pieData = [
-    { name: 'POST', value: 9 },
-    { name: 'GET', value: 10 },
-    { name: 'UPDATE', value: 1 },
-    { name: 'DELETE', value: 1 },
-    { name: 'Requisições', value: 73 },
-];
-
 const HomeAdminPage = () => {
 
 
@@ -36,16 +25,6 @@ const HomeAdminPage = () => {
         totalUsuarios: 0,
         totalAlertas: 0,
     });
-
-    const lineData = [
-        { date: '01', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '02', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '03', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '04', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '05', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '06', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-        { date: '07', keys: dashboardInfo.totalChaves, users: dashboardInfo.totalUsuarios, alerts: dashboardInfo.totalAlertas },
-    ];
 
     const handleGenerateReport = async () => {
         try {
@@ -125,17 +104,12 @@ const HomeAdminPage = () => {
                     <Section>
                         <ChartContainer>
                             <SubTitle>Atividades da API</SubTitle>
-                            <ResponsiveContainer width="100%" height={300}>
-                                <LineChart data={lineData}>
-                                    <XAxis dataKey="date" />
-                                    <YAxis />
-                                    <Tooltip />
-                                    <Legend />
-                                    <Line type="monotone" dataKey="keys" name="Novas chaves criadas" stroke="#3366cc" strokeWidth={2} />
-                                    <Line type="monotone" dataKey="users" name="Novos usuários cadastrados" stroke="#e74c3c" strokeWidth={2} />
-                                    <Line type="monotone" dataKey="alerts" name="Alertas gerados" stroke="#f39300" strokeWidth={2} />
-                                </LineChart>
-                            </ResponsiveContainer>
+                            <div className="activity-summary">
+                                <p>Chaves cadastradas: <strong>{dashboardInfo.totalChaves}</strong></p>
+                                <p>Usuários cadastrados: <strong>{dashboardInfo.totalUsuarios}</strong></p>
+                                <p>Alertas registrados: <strong>{dashboardInfo.totalAlertas}</strong></p>
+                                <small>O histórico diário ainda não é armazenado pela API. Estes são os totais atuais.</small>
+                            </div>
                         </ChartContainer>
 
                         <ChartContainer>
