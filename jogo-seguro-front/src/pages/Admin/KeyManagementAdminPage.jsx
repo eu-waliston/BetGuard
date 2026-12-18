@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import "./Admin.scss";
 import React, { useState, useEffect } from 'react';
-import { Trash2, RefreshCw } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 import axios from "axios";
 import { API_URL } from "../../config/api";
@@ -35,7 +35,7 @@ const KeyManagementAdminPage = () => {
     const [keys, setKeys] = useState([]);
     const [showDelete, setShowDelete] = useState(false);
     const [showEdit, setShowEdit] = useState(false);
-    const [showEditKey, setShowEditKey] = useState(false);
+    const [selectedKey, setSelectedKey] = useState(null);
 
     const [isCreating, setIsCreating] = useState(false);
 
@@ -174,8 +174,7 @@ const KeyManagementAdminPage = () => {
                                     <TD>{item.status}</TD>
                                     <TD>{item.expires}</TD>
                                     <TD>
-                                        <ActionBtn onClick={() => setShowEdit(true)} title="Editar"><RefreshCw size={18} /></ActionBtn>
-                                        <ActionBtn onClick={() => setShowDelete(true)} title="Deletar"><Trash2 size={18} /></ActionBtn>
+                                        <ActionBtn onClick={() => { setSelectedKey(item); setShowDelete(true); }} title="Desativar" disabled={!item.status.startsWith("Ativa")}><Trash2 size={18} /></ActionBtn>
                                     </TD>
                                 </tr>
                             ))}
@@ -185,25 +184,32 @@ const KeyManagementAdminPage = () => {
                     {/* Modal Deletar */}
                     <ModalOverlay show={showDelete}>
                         <Modal>
-                            <h3>Deseja deletar esta chave?</h3>
-                            <p>Esta ação não poderá ser desfeita.</p>
+                            <h3>Desativar esta chave?</h3>
+                            <p>A chave deixará de ser considerada ativa.</p>
                             <div style={{ marginTop: 20 }}>
-                                <Button onClick={() => setShowDelete(false)}>Cancelar</Button>
-                                <Button style={{ marginLeft: 10, background: "#e74c3c" }}>Deletar</Button>
+                                <Button onClick={() => { setShowDelete(false); setSelectedKey(null); }}>Cancelar</Button>
+                                <Button onClick={async () => {
+                                    try {
+                                        await axios.patch(API_URL + "/api/keys/" + selectedKey.id + "/status", { isActive: false });
+                                        const response = await axios.get(API_URL + "/api/keys");
+                                        setKeys(response.data.map(item => ({
+                                            id: item.id,
+                                            key: item.key,
+                                            role: item.role,
+                                            status: item.isActive ? "Ativa" : "Inativa",
+                                            expires: format(new Date(item.expiresAt), "dd/MM/yyyy", { locale: ptBR }),
+                                        })));
+                                        setShowDelete(false);
+                                        setSelectedKey(null);
+                                    } catch (error) {
+                                        alert(error.response?.data?.error || "Não foi possível desativar a chave.");
+                                    }
+                                }} style={{ marginLeft: 10, background: "#e74c3c" }}>Desativar</Button>
                             </div>
                         </Modal>
                     </ModalOverlay>
 
-                    {/* Modal Editar */}
-                    <ModalOverlay show={showEditKey}>
-                        <Modal>
-                            <h3>Nova Chave ou Edição</h3>
-                            <p>(Ações de criar ou editar chave aqui)</p>
-                            <div style={{ marginTop: 20 }}>
-                                <Button onClick={() => setShowEditKey(false)}>Fechar</Button>
-                            </div>
-                        </Modal>
-                    </ModalOverlay>
+
                 </KeyContainer>
             </div>
         </>
