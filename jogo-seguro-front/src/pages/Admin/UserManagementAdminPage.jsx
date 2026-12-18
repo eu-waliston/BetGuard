@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import "./Admin.scss";
 import { Pencil, Trash2 } from 'lucide-react';
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
@@ -25,7 +26,7 @@ const UserManagementAdminPage = () => {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get("http://localhost:1330/api/users");
+            const response = await axios.get(API_URL + "/api/users");
             setUsers(response.data);
         } catch (err) {
             console.error("Erro ao buscar usuários:", err);
@@ -39,9 +40,9 @@ const UserManagementAdminPage = () => {
     const handleAddUser = async (userData) => {
         try {
             if (editingUser) {
-                await axios.put(`http://localhost:1330/api/users/${editingUser.id}`, userData);
+                await axios.put(API_URL + "/api/users/" + editingUser.id, userData);
             } else {
-                await axios.post("http://localhost:1330/api/users", userData);
+                await axios.post(API_URL + "/api/users", userData);
             }
             fetchUsers();
             setShowModal(false);
@@ -59,7 +60,7 @@ const UserManagementAdminPage = () => {
     const handleDelete = async () => {
         if (userToDelete) {
             try {
-                await axios.delete(`http://localhost:1330/api/users/${userToDelete.id}`);
+                await axios.delete(API_URL + "/api/users/" + userToDelete.id);
                 fetchUsers();
                 setUserToDelete(null);
             } catch (err) {
