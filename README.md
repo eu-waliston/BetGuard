@@ -30,9 +30,9 @@ O projeto está organizado em duas aplicações principais:
 
 | Camada | Diretório | Tecnologias |
 |---|---|---|
-| Frontend | `jogo-seguro-front/` | React, Vite, Axios, React Router |
-| Backend | `jogo-seguro-back/` | Node.js, Express, Prisma |
-| Persistência | `jogo-seguro-back/prisma/` | MySQL |
+| Frontend | `bet-guard-front/` | React, Vite, Axios, React Router |
+| Backend | `bet-guard-back/` | Node.js, Express, Prisma |
+| Persistência | `bet-guard-back/prisma/` | MySQL |
 
 ### Fluxo simplificado
 
@@ -86,7 +86,7 @@ cd BetGuard
 ### 2. Configure o backend
 
 ```bash
-cd jogo-seguro-back
+cd bet-guard-back
 cp .env.example .env
 npm ci
 npx prisma generate
@@ -120,7 +120,7 @@ A API disponibiliza:
 Em outro terminal:
 
 ```bash
-cd jogo-seguro-front
+cd bet-guard-front
 cp .env.example .env
 npm ci
 npm run dev
@@ -137,14 +137,14 @@ VITE_API_URL=http://localhost:1330
 Backend:
 
 ```bash
-cd jogo-seguro-back
+cd bet-guard-back
 npm test -- --runInBand
 ```
 
 Frontend:
 
 ```bash
-cd jogo-seguro-front
+cd bet-guard-front
 npm run lint
 npm run build
 ```
@@ -177,7 +177,7 @@ Essas etapas dependem de validação e migrações cuidadosas para preservar a i
 
 ```text
 BetGuard/
-├── jogo-seguro-back/
+├── bet-guard-back/
 │   ├── prisma/
 │   ├── src/
 │   │   ├── config/
@@ -187,7 +187,7 @@ BetGuard/
 │   │   └── services/
 │   ├── test/
 │   └── package.json
-├── jogo-seguro-front/
+├── bet-guard-front/
 │   ├── public/
 │   ├── src/
 │   └── package.json

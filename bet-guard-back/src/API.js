@@ -34,7 +34,7 @@ app.use(cors({ origin(origin, callback) {
 } }));
 app.use(helmet());
 app.use(generalLimiter);
-app.get("/health", (_req, res) => res.status(200).json({ status: "ok", service: "jogo-seguro-api" }));
+app.get("/health", (_req, res) => res.status(200).json({ status: "ok", service: "betguard-api" }));
 app.get("/ready", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -67,7 +67,7 @@ const PORT = Number(process.env.PORT || process.env.DEV || 1330);
 if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET não configurado. Defina a variável no arquivo .env.");
 if (require.main === module) {
   prisma.$connect()
-    .then(() => app.listen(PORT, () => logger.info(`API Jogo Seguro disponível na porta ${PORT}`)))
+    .then(() => app.listen(PORT, () => logger.info(`BetGuard API disponível na porta ${PORT}`)))
     .catch((error) => {
       logger.error(`Não foi possível conectar ao MySQL: ${error.message}`);
       process.exitCode = 1;
