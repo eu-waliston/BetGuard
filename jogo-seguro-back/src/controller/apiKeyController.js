@@ -1,6 +1,5 @@
-const { PrismaClient } = require("@prisma/client");
 const { v4: uuidv4 } = require("uuid");
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 
 /**
  * Cria uma API Key vinculada a um usuário

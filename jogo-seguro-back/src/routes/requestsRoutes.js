@@ -2,10 +2,9 @@ const express = require('express');
 const router = express.Router();
 const fs = require('fs').promises;
 const path = require('path');
-const { PrismaClient } = require('@prisma/client');
 const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
 
 /**
  * @swagger

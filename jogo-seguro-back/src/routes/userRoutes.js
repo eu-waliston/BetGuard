@@ -1,10 +1,9 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
-const { PrismaClient } = require("@prisma/client");
 const { authenticateToken, requireAdmin } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 const publicUserFields = { id: true, username: true, email: true, role: true };
 
 function validRole(role) {
