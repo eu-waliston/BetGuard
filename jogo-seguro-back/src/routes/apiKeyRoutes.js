@@ -4,7 +4,7 @@ const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyControl
 
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
-const { authenticateToken, requireAdmin } = require('../middlewares/authMiddleware');
+const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
 
 /**
@@ -108,7 +108,7 @@ router.post("/api/keygen", authenticateToken, createApiKey);
  *       500:
  *         description: Erro interno no servidor.
  */
-router.get("/api/keygen/:id", authenticateToken, requireAdmin, getApiKeyByUserId)
+router.get("/api/keygen/:id", authenticateToken, authorizeSelfOrAdmin, getApiKeyByUserId)
 
 /**
  * @swagger
