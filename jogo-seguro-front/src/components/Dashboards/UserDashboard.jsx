@@ -1,92 +1,60 @@
 import React, { useEffect, useState } from "react";
-import "../../utilities/variables.scss"
-import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  PieChart, Pie, Cell
-} from "recharts";
+import "../../utilities/variables.scss";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import axios from "axios";
 import { API_URL } from "../../config/api";
-
-import {
-  DashboardContainer,
-  ChartBox,
-  TitleDash
-} from "./DasboardStyledComponents";
-
+import { DashboardContainer, ChartBox, TitleDash } from "./DasboardStyledComponents";
 const COLORS = ["#2ecc71", "#f1c40f", "#e74c3c"];
 
-
-
 export default function UserDashboard() {
-
-
   const [chartData, setChartData] = useState([]);
   const [userId, setUserId] = useState(null);
-  const [risks, setRisks] = useState([]);
   const [formattedData, setFormattedData] = useState([]);
 
-
+  useEffect(() => {
+    const storedUserId = localStorage.getItem("userId");
+    if (storedUserId) setUserId(storedUserId);
+  }, []);
 
   useEffect(() => {
-    async function fetchKey() {
+    if (!userId) return;
+    let active = true;
+    async function loadDashboard() {
       try {
-        const response = await axios.get(`${API_URL}/api/get-all-deposits`);
+        const [alertsResponse, depositsResponse, betsResponse] = await Promise.all([
+          axios.get(API_URL + "/api/alerts/" + userId),
+          axios.get(API_URL + "/api/deposits/" + userId),
+          axios.get(API_URL + "/api/bets/" + userId).catch((error) => {
+            if (error.response?.status === 404) return { data: { bets: [] } };
+            throw error;
+          }),
+        ]);
+        if (!active) return;
+        const alerts = alertsResponse.data || [];
+        const grouped = alerts.reduce((acc, item) => {
+          const type = item.type?.toLowerCase();
+          if (type) acc[type] = (acc[type] || 0) + 1;
+          return acc;
+        }, {});
+        setFormattedData(Object.entries(grouped).map(([name, value]) => ({ name, value })));
 
-        setChartData(response.data);
-
-
+        const byDay = new Map();
+        const addActivity = (items, key) => items.forEach((item) => {
+          const day = new Date(item.timestamp).toLocaleDateString("pt-BR");
+          const row = byDay.get(day) || { date: day, deposits: 0, bets: 0 };
+          row[key] += Number(item.value) || 0;
+          byDay.set(day, row);
+        });
+        addActivity(depositsResponse.data || [], "deposits");
+        addActivity(betsResponse.data?.bets || [], "bets");
+        setChartData(Array.from(byDay.values()));
       } catch (error) {
-        console.error('Erro ao buscar chave:', error);
+        console.error("Erro ao carregar o dashboard:", error);
       }
     }
-
-    fetchKey();
-  }, []);
-
-  useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('userId'));
-    if (user) {
-      setUserId(user);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (userId) {
-      async function fetchKey() {
-        try {
-          const response = await axios.get(`${API_URL}/api/alerts/${userId}`);
-          setRisks(response.data);
-
-
-          // Agrupamento por tipo de risco
-          const grouped = risks.reduce((acc, item) => {
-            const type = item.type?.toLowerCase();
-            if (!type) return acc;
-
-            if (acc[type]) {
-              acc[type].value += 1;
-            } else {
-              acc[type] = {
-                name: type,
-                value: 1,
-              };
-            }
-            return acc;
-          }, {});
-
-          const formatted = Object.values(grouped);
-          setFormattedData(formatted);
-
-        } catch (error) {
-          console.error('Erro ao buscar Apostas:', error);
-          setRisks([]);
-        }
-      }
-      fetchKey();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    loadDashboard();
+    return () => { active = false; };
   }, [userId]);
-
 
   return (
     <DashboardContainer>
@@ -95,32 +63,21 @@ export default function UserDashboard() {
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="index" />
+            <XAxis dataKey="date" />
             <YAxis />
             <Tooltip />
             <Legend />
-            <Line type="monotone" dataKey="value" stroke="#f39300" name="Depósitos" />
-            <Line type="monotone" dataKey="aposta" stroke="#8884d8" name="Apostas" />
+            <Line type="monotone" dataKey="deposits" stroke="#f39300" name="Depósitos" />
+            <Line type="monotone" dataKey="bets" stroke="#8884d8" name="Apostas" />
           </LineChart>
         </ResponsiveContainer>
       </ChartBox>
-
       <ChartBox>
         <TitleDash>Níveis de Risco / Alertas</TitleDash>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
-            <Pie
-              data={formattedData}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              outerRadius={100}
-              label
-            >
-              {formattedData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-              ))}
+            <Pie data={formattedData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
+              {formattedData.map((entry, index) => <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />)}
             </Pie>
             <Tooltip />
           </PieChart>
