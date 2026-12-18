@@ -5,6 +5,7 @@ const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyControl
 const prisma = require('../services/prismaService');
 const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 const nodemailer = require("nodemailer");
+const { requestKeyLimiter } = require('../middlewares/rateLimiterMiddleware');
 
 
 /**
@@ -167,7 +168,7 @@ router.get('/api/keys', authenticateToken, requireAdmin, async (req, res) => {
     }
 });
 
-router.post("/api/request-key", authenticateToken, async (req, res) => {
+router.post("/api/request-key", authenticateToken, requestKeyLimiter, async (req, res) => {
     const adminEmail = process.env.ADMIN_DEST_EMAIL || process.env.ADMIN_EMAIL;
     if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASS || !adminEmail) {
         return res.status(503).json({ error: "Solicitação por e-mail indisponível: configure ADMIN_EMAIL, ADMIN_PASS e ADMIN_DEST_EMAIL." });
