@@ -30,5 +30,6 @@ const generalLimiter = rateLimit({
 
 module.exports = {
     loginLimiter,
-    generalLimiter
+    generalLimiter,
+    requestKeyLimiter,
 }

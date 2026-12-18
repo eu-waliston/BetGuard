@@ -40,14 +40,15 @@ export default function UserDashboard() {
 
         const byDay = new Map();
         const addActivity = (items, key) => items.forEach((item) => {
-          const day = new Date(item.timestamp).toLocaleDateString("pt-BR");
-          const row = byDay.get(day) || { date: day, deposits: 0, bets: 0 };
+          const date = new Date(item.timestamp);
+          const day = date.toISOString().slice(0, 10);
+          const row = byDay.get(day) || { date: date.toLocaleDateString("pt-BR"), deposits: 0, bets: 0, sortKey: day };
           row[key] += Number(item.value) || 0;
           byDay.set(day, row);
         });
         addActivity(depositsResponse.data || [], "deposits");
         addActivity(betsResponse.data?.bets || [], "bets");
-        setChartData(Array.from(byDay.values()));
+        setChartData(Array.from(byDay.values()).sort((a, b) => a.sortKey.localeCompare(b.sortKey)));
       } catch (error) {
         console.error("Erro ao carregar o dashboard:", error);
       }
