@@ -4,6 +4,7 @@ const morgan = require("morgan");
 const cors = require("cors");
 const helmet = require("helmet");
 const logger = require("./config/loggerConfig");
+const prisma = require("./services/prismaService");
 const betsRoutes = require("./routes/betRoutes");
 const apiKeyRoutes = require("./routes/apiKeyRoutes");
 const riskAssessmentRoutes = require("./routes/riskAssessmentRoutes");
@@ -53,5 +54,12 @@ app.use((err, req, res, next) => {
 });
 const PORT = Number(process.env.PORT || process.env.DEV || 1330);
 if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET não configurado. Defina a variável no arquivo .env.");
-if (require.main === module) app.listen(PORT, () => logger.info(`API Jogo Seguro disponível na porta ${PORT}`));
+if (require.main === module) {
+  prisma.$connect()
+    .then(() => app.listen(PORT, () => logger.info(`API Jogo Seguro disponível na porta ${PORT}`)))
+    .catch((error) => {
+      logger.error(`Não foi possível conectar ao MySQL: ${error.message}`);
+      process.exitCode = 1;
+    });
+}
 module.exports = app;

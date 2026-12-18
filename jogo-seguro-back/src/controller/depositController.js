@@ -1,5 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 
 // Função para criar um depósito
 async function createDeposit(userId, value) {

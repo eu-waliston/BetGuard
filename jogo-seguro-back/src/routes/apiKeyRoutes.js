@@ -2,8 +2,7 @@ const express = require("express");
 const router = express.Router();
 const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyController");
 
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
 const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 const nodemailer = require("nodemailer");
 
