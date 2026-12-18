@@ -4,6 +4,7 @@ import "./User.scss";
 import iconIMG from './jogo_seguro_IA_logo.png';
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 const RecoverPassword = () => {
   const { register, handleSubmit, reset } = useForm();
@@ -11,7 +12,7 @@ const RecoverPassword = () => {
 
   const onSubmit = async (data) => {
     try {
-      await axios.post("http://localhost:1330/api/recover-password", {
+      await axios.post(API_URL + "/api/recover-password", {
         email: data.email
       });
 
