@@ -7,7 +7,7 @@ async function createDeposit(userId, value) {
         const deposit = await prisma.deposito.create({
             data: {
                 userId,
-                value,
+                value: Number(value),
                 timestamp: new Date(),
             },
         });
