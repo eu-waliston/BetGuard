@@ -4,6 +4,7 @@ const { createApiKey, getApiKeyByUserId } = require("../controller/apiKeyControl
 
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
+const { authenticateToken, requireAdmin } = require('../middlewares/authMiddleware');
 
 
 /**
@@ -62,7 +63,7 @@ const prisma = new PrismaClient();
  *       500:
  *         description: Erro interno ao gerar a chave
  */
-router.post("/api/keygen", createApiKey);
+router.post("/api/keygen", authenticateToken, createApiKey);
 
 /**
  * @swagger
@@ -107,7 +108,7 @@ router.post("/api/keygen", createApiKey);
  *       500:
  *         description: Erro interno no servidor.
  */
-router.get("/api/keygen/:id", getApiKeyByUserId)
+router.get("/api/keygen/:id", authenticateToken, requireAdmin, getApiKeyByUserId)
 
 /**
  * @swagger
@@ -145,7 +146,7 @@ router.get("/api/keygen/:id", getApiKeyByUserId)
  *       500:
  *         description: Erro interno ao buscar as chaves
  */
-router.get('/api/keys', async (req, res) => {
+router.get('/api/keys', authenticateToken, requireAdmin, async (req, res) => {
     try {
         const keys = await prisma.apiKey.findMany({
             select: {

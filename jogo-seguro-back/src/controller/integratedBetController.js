@@ -2,7 +2,8 @@ const { processIntegratedBet } = require('../services/integratedBetService');
 const { monitorRisk } = require("../services/riskMonitoringService");
 
 async function integratedBetHandler(req, res) {
-  const { userId, betValue } = req.body;
+  const { betValue } = req.body;
+  const userId = String(req.user.userId);
 
   try {
     const { newBet, questionnaire } = await processIntegratedBet(userId, betValue);

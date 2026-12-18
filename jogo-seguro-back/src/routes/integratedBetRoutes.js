@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { integratedBetHandler } = require('../controller/integratedBetController');
+const { authenticateToken } = require('../middlewares/authMiddleware');
 
 /**
  * @swagger
@@ -39,6 +40,6 @@ const { integratedBetHandler } = require('../controller/integratedBetController'
  *       400:
  *         description: Erro de validação ou saldo insuficiente.
  */
-router.post('/api/integrated-bet', integratedBetHandler);
+router.post('/api/integrated-bet', authenticateToken, integratedBetHandler);
 
 module.exports = router;

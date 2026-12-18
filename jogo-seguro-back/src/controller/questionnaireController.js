@@ -6,10 +6,11 @@ const { getLudopatiaQuestions} = require("../services/questionnaireService")
  * Recebe respostas do questionário e salva no banco de dados
  */
 async function submitQuestionnaire(req, res) {
-  const { userId, responses } = req.body;
+  const { responses } = req.body;
+  const userId = String(req.user.userId);
 
   if (!userId || !responses || !Array.isArray(responses)) {
-    return res.status(400).json({ error: "userId e responses (array) são obrigatórios." });
+    return res.status(400).json({ error: "responses (array) é obrigatório." });
   }
 
   const questions = getLudopatiaQuestions();

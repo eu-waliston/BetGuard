@@ -8,9 +8,11 @@ const prisma = new PrismaClient();
  * @body { userId, role, days }
  */
 async function createApiKey(req, res) {
-    const { role, days, userId } = req.body;
+    const { days } = req.body;
+    const userId = req.user.role === 'admin' ? Number(req.body.userId) : Number(req.user.userId);
+    const role = req.user.role === 'admin' ? req.body.role : 'user';
 
-    if (!userId) {
+    if (!Number.isInteger(userId) || userId <= 0) {
         return res.status(400).json({ error: "Parâmetro 'userId' é obrigatório." });
     }
 
@@ -52,12 +54,12 @@ async function createApiKey(req, res) {
 }
 
 async function getApiKeyByUserId(req, res) {
-    const { userId } = req.params;
+    const userId = Number(req.params.id);
 
     try {
         const keyData = await prisma.apiKey.findFirst({
-            where: { userId },
-            include: { user: true }
+            where: { userId: Number(userId) },
+            select: { id: true, key: true, role: true, expiresAt: true, isActive: true, createdAt: true, userId: true, user: { select: { id: true, username: true, email: true, role: true } } }
         });
 
         if (!keyData) {
