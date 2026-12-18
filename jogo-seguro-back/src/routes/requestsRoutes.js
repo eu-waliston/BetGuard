@@ -2,10 +2,9 @@ const express = require('express');
 const router = express.Router();
 const fs = require('fs').promises;
 const path = require('path');
-const { PrismaClient } = require('@prisma/client');
-const fsSync = require('fs'); // Para usar existsSync
+const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
 
 /**
  * @swagger
@@ -59,7 +58,7 @@ const prisma = new PrismaClient();
  *                   type: string
  *                   example: Erro interno ao buscar requisições
  */
-router.get('/api/requests/:userId', async (req, res) => {
+router.get('/api/requests/:userId', authenticateToken, authorizeSelfOrAdmin, async (req, res) => {
   const { userId } = req.params;
 
   try {
@@ -105,7 +104,7 @@ router.get('/api/requests/:userId', async (req, res) => {
  *       200:
  *         description: Lista completa de logs da API
  */
-router.get('/api/logs', async (req, res) => {
+router.get('/api/logs', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const logs = await prisma.requestLog.findMany({
       orderBy: {

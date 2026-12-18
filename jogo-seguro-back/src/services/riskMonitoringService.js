@@ -1,7 +1,6 @@
 // src/services/riskMonitoringService.js
 
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("./prismaService");
 
 /**
  * Função que avalia o risco de uma aposta e gera um alerta no banco de dados.

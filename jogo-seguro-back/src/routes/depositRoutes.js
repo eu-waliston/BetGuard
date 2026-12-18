@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { createDeposit, getAllDeposits } = require('../controller/depositController');
+const { createDeposit, getAllDeposits, getDepositsByUser } = require('../controller/depositController');
+const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
 
 /**
@@ -50,11 +51,12 @@ const { createDeposit, getAllDeposits } = require('../controller/depositControll
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/submit-deposit', async (req, res) => {
+router.post('/api/submit-deposit', authenticateToken, async (req, res) => {
     try {
-        const { userId, value } = req.body;
-        if (!userId || !value) {
-            return res.status(400).json({ error: 'userId e valor do depósito são obrigatórios.' });
+        const { value } = req.body;
+        const userId = String(req.user.userId);
+        if (!value || !Number.isFinite(Number(value)) || Number(value) <= 0) {
+            return res.status(400).json({ error: 'Informe um valor de depósito maior que zero.' });
         }
 
         const deposit = await createDeposit(userId, value);
@@ -97,7 +99,7 @@ router.post('/api/submit-deposit', async (req, res) => {
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/get-all-deposits', async (req, res) => {
+router.get('/api/get-all-deposits', authenticateToken, requireAdmin, async (req, res) => {
     try {
         const deposits = await getAllDeposits();
         res.status(200).json(deposits);
@@ -105,6 +107,11 @@ router.get('/api/get-all-deposits', async (req, res) => {
         console.error('Erro ao obter depósitos:', error);
         res.status(500).json({ error: 'Erro interno do servidor.' });
     }
+});
+
+router.get('/api/deposits/:userId', authenticateToken, authorizeSelfOrAdmin, async (req, res) => {
+    try { return res.status(200).json(await getDepositsByUser(req.params.userId)); }
+    catch (error) { console.error('Erro ao obter depósitos:', error); return res.status(500).json({ error: 'Erro interno do servidor.' }); }
 });
 
 module.exports = router;

@@ -1,7 +1,8 @@
 import "./User.scss";
 import React, { useEffect, useState } from 'react';
 import { Clipboard } from 'lucide-react';
-import axios from 'axios';
+import axios from "axios";
+import { API_URL } from "../../config/api";
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
 import {
   PageWrapper,
@@ -29,7 +30,7 @@ const KeysUserPage = () => {
     if (!userId) return;
     async function fetchKey() {
       try {
-        const response = await axios.get(`http://localhost:1330/api/keygen/${userId}`);
+        const response = await axios.get(`${API_URL}/api/keygen/${userId}`);
         setApiKey(response.data.key || null);
       } catch (error) {
         console.error('Erro ao buscar chave:', error);
@@ -47,7 +48,7 @@ const KeysUserPage = () => {
 
   const handleRequestKey = async () => {
     try {
-      await axios.post('http://localhost:1330/api/request-key', { userId });
+      await axios.post(`${API_URL}/api/request-key`, { userId });
       alert("Solicitação enviada ao administrador. Aguarde retorno.");
     } catch (error) {
       console.error("Erro ao solicitar chave:", error);

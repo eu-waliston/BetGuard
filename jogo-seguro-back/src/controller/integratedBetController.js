@@ -2,11 +2,17 @@ const { processIntegratedBet } = require('../services/integratedBetService');
 const { monitorRisk } = require("../services/riskMonitoringService");
 
 async function integratedBetHandler(req, res) {
-  const { userId, betValue } = req.body;
+  const { betValue } = req.body;
+  const userId = String(req.user.userId);
 
   try {
     const { newBet, questionnaire } = await processIntegratedBet(userId, betValue);
-    const riskLevel = await monitorRisk(userId, betValue);  
+    let riskLevel = "indisponível";
+    try {
+      riskLevel = await monitorRisk(userId, Number(betValue));
+    } catch (riskError) {
+      console.error("Aposta registrada, mas não foi possível gerar o alerta de risco:", riskError);
+    }
     res.status(201).json({
       message: "Aposta registrada com sucesso!",
       betId: newBet.id,

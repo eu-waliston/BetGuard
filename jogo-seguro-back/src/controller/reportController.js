@@ -1,5 +1,4 @@
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../services/prismaService');
 const { PDFDocument, rgb } = require('pdf-lib');
 const { ChartJSNodeCanvas } = require('chartjs-node-canvas');
 const fs = require('fs');

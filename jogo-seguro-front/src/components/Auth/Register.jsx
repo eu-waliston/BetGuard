@@ -4,6 +4,7 @@ import iconIMG from './jogo_seguro_IA_logo.png';
 import "./User.scss";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 const Register = () => {
   const { register, handleSubmit } = useForm();
@@ -11,7 +12,7 @@ const Register = () => {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("http://localhost:1330/api/register", {
+      const response = await axios.post(API_URL + "/api/register", {
         username: data.usuario,
         email: data.email,
         password: data.senha

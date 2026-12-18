@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import "./Admin.scss";
 import { Pencil, Trash2 } from 'lucide-react';
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
@@ -25,7 +26,7 @@ const UserManagementAdminPage = () => {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get("http://localhost:1330/api/users");
+            const response = await axios.get(API_URL + "/api/users");
             setUsers(response.data);
         } catch (err) {
             console.error("Erro ao buscar usuários:", err);
@@ -39,15 +40,16 @@ const UserManagementAdminPage = () => {
     const handleAddUser = async (userData) => {
         try {
             if (editingUser) {
-                await axios.put(`http://localhost:1330/api/users/${editingUser.id}`, userData);
+                await axios.put(API_URL + "/api/users/" + editingUser.id, userData);
             } else {
-                await axios.post("http://localhost:1330/api/users", userData);
+                await axios.post(API_URL + "/api/users", userData);
             }
             fetchUsers();
             setShowModal(false);
             setEditingUser(null);
         } catch (err) {
             console.error("Erro ao salvar usuário:", err);
+            alert(err.response?.data?.error || "Não foi possível salvar o usuário.");
         }
     };
 
@@ -59,11 +61,12 @@ const UserManagementAdminPage = () => {
     const handleDelete = async () => {
         if (userToDelete) {
             try {
-                await axios.delete(`http://localhost:1330/api/users/${userToDelete.id}`);
+                await axios.delete(API_URL + "/api/users/" + userToDelete.id);
                 fetchUsers();
                 setUserToDelete(null);
             } catch (err) {
                 console.error("Erro ao deletar usuário:", err);
+                alert(err.response?.data?.error || "Não foi possível excluir o usuário.");
             }
         }
     };
@@ -74,7 +77,10 @@ const UserManagementAdminPage = () => {
             <div className={"user_management__admin__component"} id="home__user">
                 <Container>
                     <Title>Bem-Vindo ao Painel de <strong style={{ color: '#f39300' }}>Gestão de Usuários</strong></Title>
-                    <h3 style={{ color: '#f39300', marginBottom: 16 }}>Usuários Cadastrados</h3>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                        <h3 style={{ color: "#f39300", margin: 0 }}>Usuários Cadastrados</h3>
+                        <button type="button" onClick={() => { setEditingUser(null); setShowModal(true); }}>Adicionar usuário</button>
+                    </div>
 
                     <Table>
                         <Thead>

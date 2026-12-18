@@ -26,7 +26,7 @@ const Login = () => {
 
 
       if (!response.ok) {
-        alert(result.error || "Erro ao fazer login");
+        alert(result.message || result.error || "Erro ao fazer login");
         return;
       }
 
