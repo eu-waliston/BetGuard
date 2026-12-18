@@ -134,3 +134,8 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# Generated files and local IDE settings
+prisma/generated/
+.idea/
+.env*
+!.env.example

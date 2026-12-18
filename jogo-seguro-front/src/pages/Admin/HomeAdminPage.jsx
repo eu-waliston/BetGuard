@@ -4,6 +4,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsi
 import { Key, User, Bell, BarChart } from 'lucide-react';
 
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 
@@ -23,7 +24,6 @@ const HomeAdminPage = () => {
 
   const [userId, setUserId] = useState(null);
 
-  const API_ROUTE = "http://localhost:1330"
 
   const [dashboardInfo, setDashboardInfo] = useState({
     totalChaves: 0,
@@ -57,10 +57,10 @@ const HomeAdminPage = () => {
     async function fetchDashboardInfo() {
       try {
         const [chaves, usuarios, alertas, requisicoes] = await Promise.all([
-          axios.get(`${API_ROUTE}/api/keygen/${userId}`),
-          axios.get(`${API_ROUTE}/api/users`),
-          axios.get(`${API_ROUTE}/api/alerts/${userId}`),
-          axios.get(`${API_ROUTE}/api/requests/${userId}`),
+          axios.get(`${API_URL}/api/keygen/${userId}`),
+          axios.get(`${API_URL}/api/users`),
+          axios.get(`${API_URL}/api/alerts/${userId}`),
+          axios.get(`${API_URL}/api/requests/${userId}`),
         ]);
 
 

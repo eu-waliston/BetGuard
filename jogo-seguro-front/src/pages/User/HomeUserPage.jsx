@@ -4,6 +4,7 @@ import "./User.scss";
 import UserLeftMenu from "../../components/MenuBars/LeftMenuUser";
 import UserDashboardChart from "../../components/Dashboards/UserDashboardChart";
 import UserDashboard from "../../components/Dashboards/UserDashboard";
+import { API_URL } from "../../config/api";
 
 const HomeUserPage = () => {
     const username = "Oliver";
@@ -24,7 +25,7 @@ const HomeUserPage = () => {
                     <h1>Históricos</h1>
                     <UserDashboard />
                 </div>
-                <a href="http://localhost:1330/api/docs/" target="_blank" rel="noopener noreferrer">
+                <a href={`${API_URL}/api/docs/`} target="_blank" rel="noopener noreferrer">
                     <button className={"docs-btn"}>Documentação</button>
                 </a>
             </div>

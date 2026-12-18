@@ -8,6 +8,7 @@ const { getUserByUsername } = require('../models/userModel.js');
 const { authenticateToken } = require('../middlewares/authMiddleware.js');
 const { loginLimiter } = require('../middlewares/rateLimiterMiddleware.js');
 const { createUser } = require("../models/userModel");
+const { secret, expiresIn } = require("../config/jwtConfig");
 
 /**
  * @swagger
@@ -118,7 +119,7 @@ router.post('/api/login', loginLimiter, async (req, res) => {
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) return res.status(401).json({ message: 'Senha incorreta' });
 
-        const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ userId: user.id, role: user.role }, secret, { expiresIn });
         res.json({ message: 'Login bem-sucedido', token, role: user.role, userId: user.id });
 
     } catch (err) {

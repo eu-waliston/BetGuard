@@ -4,6 +4,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, 
 import RequestStatsCard from "./RequestStatsCard";
 
 import axios from 'axios';
+import { API_URL } from "../../config/api";
 import AdminLeftMenu from "../../components/MenuBars/LeftMenuAdmin";
 
 import {
@@ -27,7 +28,6 @@ const pieData = [
 
 const HomeAdminPage = () => {
 
-    const API_ROUTE = "http://localhost:1330"
 
     const [userId, setUserId] = useState(null);
 
@@ -49,12 +49,7 @@ const HomeAdminPage = () => {
 
     const handleGenerateReport = async () => {
         try {
-            const response = await axios.get(`${API_ROUTE}/api/reports/pdf/${userId}`, {
-                headers: {
-                    'x-api-key': 'SUA_API_KEY_AQUI' // se for necessário
-                },
-                responseType: 'blob' // caso seja PDF
-            });
+            const response = await axios.get(`${API_URL}/api/reports/pdf/${userId}`, { responseType: 'blob' });
 
             // cria o link p/ download
             const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -84,9 +79,9 @@ const HomeAdminPage = () => {
         async function fetchDashboardInfo() {
             try {
                 const [chaves, usuarios, alertas] = await Promise.all([
-                    axios.get(`${API_ROUTE}/api/keygen/${userId}`),
-                    axios.get(`${API_ROUTE}/api/users`),
-                    axios.get(`${API_ROUTE}/api/alerts/${userId}`),
+                    axios.get(`${API_URL}/api/keygen/${userId}`),
+                    axios.get(`${API_URL}/api/users`),
+                    axios.get(`${API_URL}/api/alerts/${userId}`),
                 ]);
 
 
