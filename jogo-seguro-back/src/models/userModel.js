@@ -1,5 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../services/prismaService");
 
 async function createUser(username, password, email) {
   const normalizedUsername = username.trim();
