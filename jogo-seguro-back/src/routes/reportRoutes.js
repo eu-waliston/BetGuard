@@ -3,6 +3,7 @@ const { getReportsByUser, getAllReports, generateLudopatiaReport, generatePDFRep
 const {generateRiskReport} = require("../controller/riskReportController")
 
 const router = express.Router();
+const { authenticateToken, requireAdmin, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 /**
  * @swagger
  * tags:
@@ -48,7 +49,7 @@ const router = express.Router();
  *       500:
  *         description: Erro interno do servidor
  */
-router.post('/api/questionnaire/submit', generateLudopatiaReport);
+router.post('/api/questionnaire/submit', authenticateToken, generateLudopatiaReport);
 
 /**
  * @swagger
@@ -92,7 +93,7 @@ router.post('/api/questionnaire/submit', generateLudopatiaReport);
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/reports/:userId', getReportsByUser);
+router.get('/api/reports/:userId', authenticateToken, authorizeSelfOrAdmin, getReportsByUser);
 
 /**
  * @swagger
@@ -127,7 +128,7 @@ router.get('/api/reports/:userId', getReportsByUser);
  *       500:
  *         description: Erro ao buscar relatórios
  */
-router.get('/api/reports', getAllReports);
+router.get('/api/reports', authenticateToken, requireAdmin, getAllReports);
 
 /**
  * @swagger
@@ -167,7 +168,7 @@ router.get('/api/reports', getAllReports);
  *       500:
  *         description: Erro interno ao gerar o relatório.
  */
-router.get('/api/reports/pdf/:userId', generatePDFReport);
+router.get('/api/reports/pdf/:userId', authenticateToken, authorizeSelfOrAdmin, generatePDFReport);
 
 /**
  * @swagger
@@ -220,6 +221,6 @@ router.get('/api/reports/pdf/:userId', generatePDFReport);
  *       500:
  *         description: Erro interno do servidor.
  */
-router.get("/api/risk-report/:userId", generateRiskReport);
+router.get("/api/risk-report/:userId", authenticateToken, authorizeSelfOrAdmin, generateRiskReport);
 
 module.exports = router;

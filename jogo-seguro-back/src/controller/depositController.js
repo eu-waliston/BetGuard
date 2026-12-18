@@ -19,6 +19,10 @@ async function createDeposit(userId, value) {
     }
 }
 
+async function getDepositsByUser(userId) {
+    return prisma.deposito.findMany({ where: { userId: String(userId) }, orderBy: { timestamp: 'desc' } });
+}
+
 // Função para obter todos os depósitos
 async function getAllDeposits() {
     try {
@@ -36,4 +40,5 @@ async function getAllDeposits() {
 module.exports = {
     createDeposit,
     getAllDeposits,
+    getDepositsByUser,
 };

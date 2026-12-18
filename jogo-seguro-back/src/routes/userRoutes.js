@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient()
+const prisma = new PrismaClient();
+const { authenticateToken, requireAdmin } = require('../middlewares/authMiddleware');
 
 /**
  * @swagger
@@ -31,7 +32,7 @@ const prisma = new PrismaClient()
  *       500:
  *         description: Erro interno ao buscar usuários
  */
-router.get('/api/users', async (req, res) => {
+router.get('/api/users', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const users = await prisma.user.findMany({
       select: {

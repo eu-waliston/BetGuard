@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getBetsByUser } = require('../controller/betController');
+const { authenticateToken, authorizeSelfOrAdmin } = require('../middlewares/authMiddleware');
 
 
 /**
@@ -43,6 +44,6 @@ const { getBetsByUser } = require('../controller/betController');
  *       500:
  *         description: Erro interno do servidor
  */
-router.get('/api/bets/:userId', getBetsByUser);
+router.get('/api/bets/:userId', authenticateToken, authorizeSelfOrAdmin, getBetsByUser);
 
 module.exports = router;
