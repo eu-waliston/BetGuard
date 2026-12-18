@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import {
     PieChart,
     Pie,
@@ -46,13 +47,12 @@ const countRequestMethods = (logs) => {
 };
 
 const RequestStatsCard = () => {
-    const API_ROUTE = "http://localhost:1330";
     const [pieData, setPieData] = useState([]);
 
     useEffect(() => {
         const fetchLogs = async () => {
             try {
-                const res = await axios.get(`${API_ROUTE}/api/logs`);
+                const res = await axios.get(`${API_URL}/api/logs`);
                 const logs = res.data.logs;
 
                 if (Array.isArray(logs)) {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import "./Dash.scss"
 
 import {
@@ -25,7 +26,6 @@ const COLORS = ['#2ecc71', '#f1c40f', '#e74c3c'];
 
 export default function ActivityList() {
 
-  const API_ROUTE = "http://localhost:1330"
 
   // eslint-disable-next-line no-unused-vars
   const [chartData, setChartData] = useState([]);
@@ -39,7 +39,7 @@ export default function ActivityList() {
   useEffect(() => {
     async function fetchKey() {
       try {
-        const response = await axios.get(`${API_ROUTE}/api/get-all-deposits`);
+        const response = await axios.get(`${API_URL}/api/get-all-deposits`);
 
         setChartData(response.data);
 
@@ -63,7 +63,7 @@ export default function ActivityList() {
     if (userId) {
       async function fetchKey() {
         try {
-          const response = await axios.get(`${API_ROUTE}/api/alerts/${userId}`);
+          const response = await axios.get(`${API_URL}/api/alerts/${userId}`);
           setRisks(response.data);
 
 
@@ -103,11 +103,11 @@ export default function ActivityList() {
       
       try {
         const [depositos, apostas, alerts, requisicoes, chaves] = await Promise.all([
-          axios.get(`${API_ROUTE}/api/get-all-deposits/`),
-          axios.get(`${API_ROUTE}/api/bets/${userId}`),
-          axios.get(`${API_ROUTE}/api/alerts/${userId}`),
-          axios.get(`${API_ROUTE}/api/requests/${userId}`),
-          axios.get(`${API_ROUTE}/api/keygen/${userId}`),
+          axios.get(`${API_URL}/api/get-all-deposits/`),
+          axios.get(`${API_URL}/api/bets/${userId}`),
+          axios.get(`${API_URL}/api/alerts/${userId}`),
+          axios.get(`${API_URL}/api/requests/${userId}`),
+          axios.get(`${API_URL}/api/keygen/${userId}`),
         ]);
 
         let totalChaves = 0;
@@ -145,11 +145,11 @@ export default function ActivityList() {
     async function fetchSummary() {
       try {
         const [depositos, apostas, alerts, requisicoes, chaves] = await Promise.all([
-          axios.get(`${API_ROUTE}/api/get-all-deposits/`),
-          axios.get(`${API_ROUTE}/api/bets/${userId}`),
-          axios.get(`${API_ROUTE}/api/alerts/${userId}`),
-          axios.get(`${API_ROUTE}/api/requests/${userId}`),
-          axios.get(`${API_ROUTE}/api/keygen/${userId}`),
+          axios.get(`${API_URL}/api/get-all-deposits/`),
+          axios.get(`${API_URL}/api/bets/${userId}`),
+          axios.get(`${API_URL}/api/alerts/${userId}`),
+          axios.get(`${API_URL}/api/requests/${userId}`),
+          axios.get(`${API_URL}/api/keygen/${userId}`),
         ]);
 
         // Processa o número de chaves

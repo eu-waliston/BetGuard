@@ -5,6 +5,7 @@ import {
   PieChart, Pie, Cell
 } from "recharts";
 import axios from "axios";
+import { API_URL } from "../../config/api";
 
 import {
   DashboardContainer,
@@ -18,7 +19,6 @@ const COLORS = ["#2ecc71", "#f1c40f", "#e74c3c"];
 
 export default function UserDashboard() {
 
-  const API_ROUTE = "http://localhost:1330"
 
   const [chartData, setChartData] = useState([]);
   const [userId, setUserId] = useState(null);
@@ -30,7 +30,7 @@ export default function UserDashboard() {
   useEffect(() => {
     async function fetchKey() {
       try {
-        const response = await axios.get(`${API_ROUTE}/api/get-all-deposits`);
+        const response = await axios.get(`${API_URL}/api/get-all-deposits`);
 
         setChartData(response.data);
 
@@ -54,7 +54,7 @@ export default function UserDashboard() {
     if (userId) {
       async function fetchKey() {
         try {
-          const response = await axios.get(`${API_ROUTE}/api/alerts/${userId}`);
+          const response = await axios.get(`${API_URL}/api/alerts/${userId}`);
           setRisks(response.data);
 
 

@@ -4,6 +4,7 @@ import { FaLock, FaUserAlt } from "react-icons/fa";
 import iconIMG from './jogo_seguro_IA_logo.png';
 import "./User.scss";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../config/api";
 
 const Login = () => {
   const { register, handleSubmit } = useForm();
@@ -11,7 +12,7 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch("http://localhost:1330/api/login/", {
+      const response = await fetch(`${API_URL}/api/login/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -32,6 +33,7 @@ const Login = () => {
       // ✅ Salvar dados no localStorage ou sessionStorage
       localStorage.setItem("token", result.token);
       localStorage.setItem("userId", result.userId);
+      if (result.username) localStorage.setItem("username", result.username);
       localStorage.setItem("role", result.role);
 
       // ✅ Redirecionamento por role
