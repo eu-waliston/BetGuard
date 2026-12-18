@@ -30,7 +30,7 @@ const countRequestMethods = (logs) => {
 
     logs.forEach(log => {
         const method = log.method?.toUpperCase();
-        if (counts.hasOwnProperty(method)) {
+        if (Object.prototype.hasOwnProperty.call(counts, method)) {
             counts[method]++;
         } else {
             counts.OUTROS++;
